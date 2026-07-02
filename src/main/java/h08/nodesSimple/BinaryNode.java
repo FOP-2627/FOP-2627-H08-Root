@@ -1,0 +1,31 @@
+package h08.nodesSimple;
+
+import h08.functions.MyStringBiFunction;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
+
+/**
+ * A node that applies a StringBiFunction to two operands.
+ */
+public class BinaryNode implements Node {
+
+    private final MyStringBiFunction function;
+    private final Node lhs;
+    private final Node rhs;
+
+    /**
+     * @param function the binary function to be applied to the two operands
+     * @param lhs      the left-hand-side/first operand
+     * @param rhs      the right-hand-side/second operand
+     */
+    public BinaryNode(MyStringBiFunction function, Node lhs, Node rhs) {
+        this.function = function;
+        this.lhs = lhs;
+        this.rhs = rhs;
+    }
+
+    @StudentImplementationRequired("H8.5.2")
+    @Override
+    public String evaluate() {
+        return function.apply(lhs.evaluate(), rhs.evaluate());
+    }
+}
