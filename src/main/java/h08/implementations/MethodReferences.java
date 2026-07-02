@@ -1,6 +1,6 @@
 package h08.implementations;
 
-import h08.functions.MyStringArrayFunction;
+import h08.functions.MyStringVariadicFunction;
 import h08.functions.MyStringBiFunction;
 import h08.functions.MyStringFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
@@ -30,17 +30,17 @@ public final class MethodReferences {
     }
 
     @StudentCreationRequired("H8.3.3")
-    public static MyStringBiFunction replace() {
-        return Methods::replace;
+    public static MyStringBiFunction replaceSpaces() {
+        return Methods::replaceSpaces;
     }
 
     @StudentCreationRequired("H8.4.2")
-    public static MyStringArrayFunction acronym() {
+    public static MyStringVariadicFunction acronym() {
         return Methods::acronym;
     }
 
     @StudentCreationRequired("H8.4.3")
-    public static MyStringArrayFunction join() {
-        return Methods::join;
+    public static MyStringVariadicFunction joinWithSpaces() {
+        return Methods::joinWithSpaces;
     }
 }

@@ -1,28 +1,33 @@
 package h08.implementations;
 
-import h08.functions.MyStringArrayFunction;
+import h08.functions.MyStringVariadicFunction;
 import h08.functions.MyStringBiFunction;
 import h08.functions.MyStringFunction;
 import h08.functions.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-@SuppressWarnings({"CodeBlock2Expr", "unused", "JavaExistingMethodCanBeUsed"})
-public final class Lambdas {
+@SuppressWarnings({"CodeBlock2Expr", "unused", "JavaExistingMethodCanBeUsed", "DuplicatedCode"})
+public final class LambdaFactory {
 
     @DoNotTouch
-    private Lambdas() {
+    private LambdaFactory() {
         // do not instantiate helper class
         throw new UnsupportedOperationException("do not instantiate helper class");
     }
 
     @StudentImplementationRequired("H8.1.2")
     public static MyStringSupplier hello() {
-        return () -> "Hello World";
+        return () -> "Hello";
+    }
+
+    @StudentImplementationRequired("H8.1.2")
+    public static MyStringSupplier world() {
+        return () -> "World";
     }
 
     @StudentImplementationRequired("H8.2.2")
-    public static MyStringFunction header() {
+    public static MyStringFunction heading() {
         return text -> "# " + text;
     }
 
@@ -39,29 +44,29 @@ public final class Lambdas {
     }
 
     @StudentImplementationRequired("H8.3.3")
-    public static MyStringBiFunction replace() {
+    public static MyStringBiFunction replace(String target) {
         return (String text, String replacement) -> {
-            return text.replace("OLD", replacement);
+            return text.replace(target, replacement);
         };
     }
 
     @StudentImplementationRequired("H8.4.2")
-    public static MyStringArrayFunction acronym() {
+    public static MyStringVariadicFunction acronym() {
         return (String[] words) -> {
             StringBuilder sb = new StringBuilder();
             for (String word : words) {
-                if (!word.isEmpty()) {
-                    sb.append(word.charAt(0));
-                }
+                if (word.isEmpty()) continue;
+                char c = word.charAt(0);
+                if (c >= 'A' && c <= 'Z') sb.append(c);
             }
             return sb.toString();
         };
     }
 
     @StudentImplementationRequired("H8.4.3")
-    public static MyStringArrayFunction join() {
+    public static MyStringVariadicFunction join(String delimiter) {
         return (String[] words) -> {
-            return String.join(" ", words);
+            return String.join(delimiter, words);
         };
     }
 }

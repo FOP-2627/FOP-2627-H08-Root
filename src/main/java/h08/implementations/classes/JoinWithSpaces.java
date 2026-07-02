@@ -1,10 +1,10 @@
 package h08.implementations.classes;
 
-import h08.functions.MyStringArrayFunction;
+import h08.functions.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired("H8.4.4")
-public class Join implements MyStringArrayFunction {
+public class JoinWithSpaces implements MyStringVariadicFunction {
 
     @Override
     public String apply(String[] values) {

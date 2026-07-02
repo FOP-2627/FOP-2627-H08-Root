@@ -11,7 +11,7 @@ import java.lang.reflect.Modifier;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 @TestForSubmission
-public class MyStringArrayFunctionTests {
+public class MyStringVariadicFunctionTests {
 
     @Test
     public void testClassDefinition() {

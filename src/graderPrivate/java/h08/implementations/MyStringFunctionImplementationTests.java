@@ -53,7 +53,7 @@ public class MyStringFunctionImplementationTests {
     public void testAnonymousClassImpl(double x) throws Throwable {
         MethodLink methodLink = assertCallNotNull(Links.MY_DOUBLE_FUNCTION_APPLY_LINK::get, emptyContext(),
             r -> "Could not find method apply(double) in h08.functions.MyDoubleFunction");
-        Object anonymousClassInstance = AnonymousClasses.sqr();
+        Object anonymousClassInstance = AnonymousClassFactory.sqr();
         Context context = contextBuilder()
             .add("sqr argument 1", x)
             .build();
@@ -67,7 +67,7 @@ public class MyStringFunctionImplementationTests {
     public void testLambdaImpl(double x) throws Throwable {
         MethodLink methodLink = assertCallNotNull(Links.MY_DOUBLE_FUNCTION_APPLY_LINK::get, emptyContext(),
             r -> "Could not find method apply(double) in h08.functions.MyDoubleFunction");
-        Object lambdaInstance = Lambdas.sqr();
+        Object lambdaInstance = LambdaFactory.sqr();
         Context context = contextBuilder()
             .add("sqr argument 1", x)
             .build();
@@ -92,7 +92,7 @@ public class MyStringFunctionImplementationTests {
 
     @Test
     public void testVA() {
-        CtType<?> ctType = SpoonUtils.getType(Lambdas.class.getName());
+        CtType<?> ctType = SpoonUtils.getType(LambdaFactory.class.getName());
         CtMethod<?> ctMethod = ctType.getMethods()
             .stream()
             .filter(method -> method.getSimpleName().equals("sqr") && method.getParameters().isEmpty())

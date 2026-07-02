@@ -29,29 +29,45 @@ public class Main {
      */
     @StudentImplementationRequired("H8.8")
     public static void sanityChecks() {
-        // test implementations of header transformation
-        MyStringFunction headerMethods = Methods::heading;
-        MyStringFunction headerClass = new Heading();
-        MyStringFunction headerLambda = Lambdas.header();
-        MyStringFunction headerAnonClass = AnonymousClasses.heading();
+        // test implementations of heading transformation
+        MyStringFunction headingMethods = Methods::heading;
+        MyStringFunction headingClass = new Heading();
+        MyStringFunction headingLambda = LambdaFactory.heading();
+        MyStringFunction headingAnonClass = AnonymousClassFactory.heading();
 
         String expected = "# Hello World";
-        testStringEquals(expected, headerMethods.apply("Hello World"));
-        testStringEquals(expected, headerClass.apply("Hello World"));
-        testStringEquals(expected, headerLambda.apply("Hello World"));
-        testStringEquals(expected, headerAnonClass.apply("Hello World"));
+        testStringEquals(expected, headingMethods.apply("Hello World"));
+        testStringEquals(expected, headingClass.apply("Hello World"));
+        testStringEquals(expected, headingLambda.apply("Hello World"));
+        testStringEquals(expected, headingAnonClass.apply("Hello World"));
 
         // test implementation of email formatter
-        Node titleNode = new UnaryNode(Lambdas.header(), new NullaryNode(Lambdas.hello()));
-        String formattedTitle = titleNode.evaluate();
-        System.out.println("Formatted Email Title: " + formattedTitle);
-        testStringEquals("# Hello World", formattedTitle);
+        Node[] title = {
+            () -> "Light",
+            () -> "Amplification",
+            () -> "by",
+            () -> "Stimulated",
+            () -> "Emission",
+            () -> "of",
+            () -> "Radiation"
+        };
+        Node[] authors = {
+            () -> "Charles H. Townes",
+            () -> "Arthur L. Schawlow"
+        };
+        Node[] sections = {
+            () -> "The laser was invented around 1960 by Charles H. Townes and Arthur L. Schawlow.",
+            () -> "The laser was the first device to produce coherent electromagnetic waves."
+        };
+        Node paperNode = PaperFormatter.formatPaper(title, authors, sections);
+        System.out.println("Result of the formatter: ");
+        System.out.println(paperNode.evaluate());
 
         // test implementation of chain node
-        Node chainResult = MyChainedFunction.boldHeading(new NullaryNode(Lambdas.hello()));
+        Node chainResult = MyChainedFunction.boldHeading(new NullaryNode(LambdaFactory.hello()));
         String chainFormatted = chainResult.evaluate();
         System.out.println("Result of the chain function: " + chainFormatted);
-        testStringEquals("# **Hello World**", chainFormatted);
+        testStringEquals("# **Hello**", chainFormatted);
     }
 
     /**

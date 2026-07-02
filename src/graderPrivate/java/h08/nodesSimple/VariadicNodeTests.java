@@ -14,7 +14,7 @@ import java.util.Arrays;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 @TestForSubmission
-public class ArrayNodeTests {
+public class VariadicNodeTests {
 
     @ParameterizedTest
     @ArgumentsSource(TestUtils.SeriesProvider_5.class)
@@ -60,7 +60,7 @@ public class ArrayNodeTests {
                 return invocation.callRealMethod();
             }
         });
-        ArrayNode arrayNodeInstance = callObject(() -> Links.ARRAY_NODE_CONSTRUCTOR_LINK.get()
+        VariadicNode arrayNodeInstance = callObject(() -> Links.ARRAY_NODE_CONSTRUCTOR_LINK.get()
             .invoke(myDoubleArrayFunctionInstance, nodes));
 
         Context context = contextBuilder()

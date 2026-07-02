@@ -56,7 +56,7 @@ public class MyStringBiFunctionImplementationTests {
     public void testAnonymousClassImpl(double x, double y) throws Throwable {
         MethodLink methodLink = assertCallNotNull(Links.MY_DOUBLE_BI_FUNCTION_APPLY_LINK::get, emptyContext(),
             r -> "Could not find method apply(double, double) in h08.functions.MyDoubleBiFunction");
-        Object anonymousClassInstance = AnonymousClasses.sub();
+        Object anonymousClassInstance = AnonymousClassFactory.sub();
         Context context = contextBuilder()
             .add("sub argument 1", x)
             .add("sub argument 2", y)
@@ -71,7 +71,7 @@ public class MyStringBiFunctionImplementationTests {
     public void testLambdaImpl(double x, double y) throws Throwable {
         MethodLink methodLink = assertCallNotNull(Links.MY_DOUBLE_BI_FUNCTION_APPLY_LINK::get, emptyContext(),
             r -> "Could not find method apply(double, double) in h08.functions.MyDoubleBiFunction");
-        Object lambdaInstance = Lambdas.sub();
+        Object lambdaInstance = LambdaFactory.sub();
         Context context = contextBuilder()
             .add("sub argument 1", x)
             .add("sub argument 2", y)
@@ -83,7 +83,7 @@ public class MyStringBiFunctionImplementationTests {
 
     @Test
     public void testVA() {
-        CtType<?> ctType = SpoonUtils.getType(Lambdas.class.getName());
+        CtType<?> ctType = SpoonUtils.getType(LambdaFactory.class.getName());
         CtMethod<?> ctMethod = ctType.getMethods()
             .stream()
             .filter(method -> method.getSimpleName().equals("sub") && method.getParameters().isEmpty())

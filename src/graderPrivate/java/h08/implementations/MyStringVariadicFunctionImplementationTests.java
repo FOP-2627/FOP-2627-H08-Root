@@ -21,7 +21,7 @@ import static h08.TestUtils.assertLambdaMatchesRegex;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 @TestForSubmission
-public class MyStringArrayFunctionImplementationTests {
+public class MyStringVariadicFunctionImplementationTests {
 
     @ParameterizedTest
     @ArgumentsSource(TestUtils.SeriesProvider_5.class)
@@ -62,7 +62,7 @@ public class MyStringArrayFunctionImplementationTests {
     public void testLambdaImpl(double[] values) throws Throwable {
         MethodLink methodLink = assertCallNotNull(Links.MY_DOUBLE_ARRAY_FUNCTION_APPLY_LINK::get, emptyContext(),
             r -> "Could not find method apply(double[]) in h08.functions.MyDoubleArrayFunction");
-        Object lambdaInstance = Lambdas.prod();
+        Object lambdaInstance = LambdaFactory.prod();
         Context context = contextBuilder()
             .add("prod argument 1", values)
             .build();
@@ -76,7 +76,7 @@ public class MyStringArrayFunctionImplementationTests {
 
     @Test
     public void testVA() {
-        CtType<?> ctType = SpoonUtils.getType(Lambdas.class.getName());
+        CtType<?> ctType = SpoonUtils.getType(LambdaFactory.class.getName());
         CtMethod<?> ctMethod = ctType.getMethods()
             .stream()
             .filter(method -> method.getSimpleName().equals("prod") && method.getParameters().isEmpty())

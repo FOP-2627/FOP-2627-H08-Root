@@ -6,10 +6,10 @@ import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 @SuppressWarnings({"Convert2Lambda", "unused"})
-public final class AnonymousClasses {
+public final class AnonymousClassFactory {
 
     @DoNotTouch
-    private AnonymousClasses() {
+    private AnonymousClassFactory() {
         // do not instantiate helper class
         throw new UnsupportedOperationException("do not instantiate helper class");
     }
@@ -45,11 +45,11 @@ public final class AnonymousClasses {
     }
 
     @StudentImplementationRequired("H8.3.3")
-    public static MyStringBiFunction replace() {
+    public static MyStringBiFunction replace(String target) {
         return new MyStringBiFunction() {
             @Override
             public String apply(String text, String replacement) {
-                return text.replace("OLD", replacement);
+                return text.replace(target, replacement);
             }
         };
     }

@@ -1,21 +1,21 @@
 package h08.nodesSimple;
 
-import h08.functions.MyStringArrayFunction;
+import h08.functions.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
  * A node that applies a StringArrayFunction to an arbitrary amount of operands.
  */
-public class ArrayNode implements Node {
+public class VariadicNode implements Node {
 
-    private final MyStringArrayFunction function;
+    private final MyStringVariadicFunction function;
     private final Node[] operands;
 
     /**
      * @param function the function to be applied to the operands
      * @param operands the operands to apply the function to
      */
-    public ArrayNode(MyStringArrayFunction function, Node... operands) {
+    public VariadicNode(MyStringVariadicFunction function, Node... operands) {
         this.function = function;
         this.operands = operands;
     }

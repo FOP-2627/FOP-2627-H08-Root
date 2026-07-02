@@ -1,10 +1,10 @@
 package h08;
 
 import h08.functions.*;
-import h08.implementations.MyStringArrayFunctionImplementationTests;
+import h08.implementations.MyStringVariadicFunctionImplementationTests;
 import h08.implementations.MyStringBiFunctionImplementationTests;
 import h08.implementations.MyStringFunctionImplementationTests;
-import h08.nodesSimple.ArrayNodeTests;
+import h08.nodesSimple.VariadicNodeTests;
 import h08.nodesSimple.BinaryNodeTests;
 import h08.nodesSimple.ChainNodeTests;
 import h08.nodesSimple.UnaryNodeTests;
@@ -87,21 +87,21 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.4.1 | Functional Interface für mehrstellige Operationen")
         .addChildCriteria(
             criterion("Das Interface MyDoubleArrayFunction und die Methode apply sind korrekt deklariert", 1,
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionTests.class.getDeclaredMethod("testClassDefinition")),
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionTests.class.getDeclaredMethod("testMethodDefinition_apply")))
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionTests.class.getDeclaredMethod("testClassDefinition")),
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionTests.class.getDeclaredMethod("testMethodDefinition_apply")))
         ).build();
 
     private static final Criterion H4_2 = Criterion.builder()
         .shortDescription("H8.4.2 | Mehrstelliges Produkt")
         .addChildCriteria(
             criterion("Die Methode prod ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionImplementationTests.class.getDeclaredMethod("testMethodImpl", double[].class))),
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testMethodImpl", double[].class))),
             criterion("Die Produkt-Implementierung in der Klasse Prod ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double[].class))),
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double[].class))),
             criterion("Die Produkt-Implementierung via. Lambda ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double[].class))),
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double[].class))),
             criterion("Das Lambda ist nicht in Langform", -1,
-                JUnitTestRef.ofMethod(() -> MyStringArrayFunctionImplementationTests.class.getDeclaredMethod("testVA")))
+                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testVA")))
         ).build();
 
     private static final Criterion H4 = Criterion.builder()
@@ -129,9 +129,9 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.5.3 | Node für mehrstellige Operationen")
         .addChildCriteria(
             criterion("evaluate gibt das korrekte Ergebnis bei einer assoziativen Operation zurück", 1,
-                JUnitTestRef.ofMethod(() -> ArrayNodeTests.class.getDeclaredMethod("testEvaluate_associative", double[].class))),
+                JUnitTestRef.ofMethod(() -> VariadicNodeTests.class.getDeclaredMethod("testEvaluate_associative", double[].class))),
             criterion("evaluate gibt das korrekte Ergebnis bei einer nicht assoziativen Operation zurück", 1,
-                JUnitTestRef.ofMethod(() -> ArrayNodeTests.class.getDeclaredMethod("testEvaluate_nonAssociative", double[].class)))
+                JUnitTestRef.ofMethod(() -> VariadicNodeTests.class.getDeclaredMethod("testEvaluate_nonAssociative", double[].class)))
         ).build();
 
     private static final Criterion H5 = Criterion.builder()
@@ -143,31 +143,31 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.6.1 | Seitenlänge: Abstand zwischen zwei Punkten")
         .addChildCriteria(
             criterion("Die zurückgegebene Node berechnet die korrekte Distanz für ax < bx & ay < by", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testPointDistance1", double.class, double.class))),
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testPointDistance1", double.class, double.class))),
             criterion("Die zurückgegebene Node berechnet die korrekte Distanz für ax > bx & ay > by", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testPointDistance2", double.class, double.class)))
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testPointDistance2", double.class, double.class)))
         ).build();
 
     private static final Criterion H6_2 = Criterion.builder()
         .shortDescription("H8.6.2 | Halber Umfang eines Dreiecks")
         .addChildCriteria(
             criterion("Die zurückgegebene Node berechnet korrekte den halben Umfang eines gleichseitigen Dreiecks", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHalfTrianglePerimeter1"))),
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHalfTrianglePerimeter1"))),
             criterion("Die zurückgegebene Node berechnet korrekte den halben Umfang eines stumpfwinkligen Dreiecks", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHalfTrianglePerimeter2")))
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHalfTrianglePerimeter2")))
         ).build();
 
     private static final Criterion H6_3 = Criterion.builder()
         .shortDescription("H8.6.3 | Flächenberechnung mit dem Satz des Heron")
         .addChildCriteria(
             criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt 0 beim Dreieck AAA", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHeron_same"))),
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_same"))),
             criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt 0 bei einem Dreieck mit 180° Winkel (\"degeneriertes Dreieck\")", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHeron_flat"))),
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_flat"))),
             criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt bei einem Dreieck mit Hypotenuse c", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHeron_hypoC"))),
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_hypoC"))),
             criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt bei einem Dreieck mit Hypotenuse a", 1,
-                JUnitTestRef.ofMethod(() -> EmailTests.class.getDeclaredMethod("testHeron_hypoA")))
+                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_hypoA")))
         ).build();
 
     private static final Criterion H6 = Criterion.builder()

@@ -14,6 +14,7 @@ public final class MyChainedFunction {
     @DoNotTouch
     private MyChainedFunction() {
         // do not instantiate helper class
+        throw new UnsupportedOperationException("do not instantiate helper class");
     }
 
     /**

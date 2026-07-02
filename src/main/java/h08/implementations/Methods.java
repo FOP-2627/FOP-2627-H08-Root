@@ -3,6 +3,7 @@ package h08.implementations;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
+@SuppressWarnings("DuplicatedCode")
 public final class Methods {
 
     @DoNotTouch
@@ -48,13 +49,13 @@ public final class Methods {
     /**
      * Replaces occurrences of a substring in a string
      *
-     * @param text the original text
+     * @param text        the original text
      * @param replacement the replacement text (not used in this signature, but for method reference pattern)
      * @return the modified text
      */
     @StudentImplementationRequired("H8.3.3")
-    public static String replace(String text, String replacement) {
-        return text.replace("OLD", replacement);
+    public static String replaceSpaces(String text, String replacement) {
+        return text.replace(" ", replacement);
     }
 
     /**
@@ -67,9 +68,9 @@ public final class Methods {
     public static String acronym(String[] words) {
         StringBuilder sb = new StringBuilder();
         for (String word : words) {
-            if (!word.isEmpty()) {
-                sb.append(word.charAt(0));
-            }
+            if (word.isEmpty()) continue;
+            char c = word.charAt(0);
+            if (c >= 'A' && c <= 'Z') sb.append(c);
         }
         return sb.toString();
     }
@@ -81,7 +82,7 @@ public final class Methods {
      * @return the words joined with spaces
      */
     @StudentImplementationRequired("H8.4.3")
-    public static String join(String[] words) {
+    public static String joinWithSpaces(String[] words) {
         return String.join(" ", words);
     }
 }

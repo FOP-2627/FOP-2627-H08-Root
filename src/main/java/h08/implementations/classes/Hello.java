@@ -1,0 +1,13 @@
+package h08.implementations.classes;
+
+import h08.functions.MyStringSupplier;
+import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
+
+@StudentCreationRequired("H8.1.3")
+public class Hello implements MyStringSupplier {
+
+    @Override
+    public String get() {
+        return "Hello";
+    }
+}

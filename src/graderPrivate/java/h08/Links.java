@@ -92,7 +92,7 @@ public class Links {
         constructorLinkForConstructor(() -> BasicTypeLink.of(BinaryNode.class), MY_DOUBLE_BI_FUNCTION_LINK.get().reflection(), Node.class, Node.class));
 
     public static final Supplier<ConstructorLink> ARRAY_NODE_CONSTRUCTOR_LINK = Suppliers.memoize(() ->
-        constructorLinkForConstructor(() -> BasicTypeLink.of(ArrayNode.class), MY_DOUBLE_ARRAY_FUNCTION_LINK.get().reflection(), Node[].class));
+        constructorLinkForConstructor(() -> BasicTypeLink.of(VariadicNode.class), MY_DOUBLE_ARRAY_FUNCTION_LINK.get().reflection(), Node[].class));
 
     public static final Supplier<ConstructorLink> CHAIN_NODE_CONSTRUCTOR_LINK = Suppliers.memoize(() ->
         constructorLinkForConstructor(() -> BasicTypeLink.of(ChainNode.class), Node.class, MY_DOUBLE_FUNCTION_LINK.get().reflection().arrayType()));

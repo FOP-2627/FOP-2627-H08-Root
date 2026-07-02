@@ -1,6 +1,6 @@
 package h08;
 
-import h08.nodesComplex.Email;
+import h08.nodesComplex.PaperFormatter;
 import org.apache.commons.lang3.function.TriFunction;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -14,7 +14,7 @@ import static h08.TestUtils.assertDoubleEquals;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.contextBuilder;
 
 @TestForSubmission
-public class EmailTests {
+public class PaperFormatterTests {
 
     @ParameterizedTest
     @ArgumentsSource(TestUtils.CartesianProductProvider_5x5.class)
@@ -37,7 +37,7 @@ public class EmailTests {
             .build();
 
         assertDoubleEquals(Math.sqrt(Math.pow(ax - bx, 2) + Math.pow(ay - by, 2)),
-            Email.pointDistance(() -> ax, () -> ay, () -> bx, () -> by).evaluate(),
+            PaperFormatter.pointDistance(() -> ax, () -> ay, () -> bx, () -> by).evaluate(),
             1e-6,
             context,
             r -> "The node returned by Heron.pointDistance(Node, Node, Node, Node) did not evaluate to the correct value");
@@ -61,7 +61,7 @@ public class EmailTests {
             .build();
 
         assertDoubleEquals((a + b + c) / 2,
-            Email.halfTrianglePerimeter(() -> a, () -> b, () -> c).evaluate(),
+            PaperFormatter.halfTrianglePerimeter(() -> a, () -> b, () -> c).evaluate(),
             1e-6,
             context,
             r -> "The node returned by Heron.halfTrianglePerimeter(Node, Node, Node) did not evaluate to the correct value");
@@ -106,7 +106,7 @@ public class EmailTests {
             .build();
 
         assertDoubleEquals(triangleArea.apply(pointA, pointB, pointC),
-            Email.heron(() -> pointA.x, () -> pointA.y, () -> pointB.x, () -> pointB.y, () -> pointC.x, () -> pointC.y).evaluate(),
+            PaperFormatter.heron(() -> pointA.x, () -> pointA.y, () -> pointB.x, () -> pointB.y, () -> pointC.x, () -> pointC.y).evaluate(),
             1e-6,
             context,
             r -> "The node returned by Heron.heron(Node, Node, Node, Node, Node, Node) did not evaluate to the correct value");

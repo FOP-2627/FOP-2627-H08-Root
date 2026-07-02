@@ -1,17 +1,18 @@
 package h08.implementations.classes;
 
-import h08.functions.MyStringArrayFunction;
+import h08.functions.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@SuppressWarnings({"JavaExistingMethodCanBeUsed", "DuplicatedCode"})
 @StudentCreationRequired("H8.4.2")
-public class Acronym implements MyStringArrayFunction {
+public class Acronym implements MyStringVariadicFunction {
     @Override
-    public String apply(String[] values) {
+    public String apply(String[] words) {
         StringBuilder sb = new StringBuilder();
-        for (String value : values) {
-            if (!value.isEmpty()) {
-                sb.append(value.charAt(0));
-            }
+        for (String word : words) {
+            if (word.isEmpty()) continue;
+            char c = word.charAt(0);
+            if (c >= 'A' && c <= 'Z') sb.append(c);
         }
         return sb.toString();
     }

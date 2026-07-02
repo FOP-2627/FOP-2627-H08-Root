@@ -4,10 +4,10 @@ import h08.functions.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired("H8.1.3")
-public class HelloWorld implements MyStringSupplier {
+public class World implements MyStringSupplier {
 
     @Override
     public String get() {
-        return "Hello World";
+        return "World";
     }
 }
