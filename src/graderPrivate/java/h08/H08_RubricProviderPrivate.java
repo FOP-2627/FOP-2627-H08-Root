@@ -1,6 +1,6 @@
 package h08;
 
-import h08.functions.*;
+import h08.interfaces.*;
 import h08.implementations.MyStringVariadicFunctionImplementationTests;
 import h08.implementations.MyStringBiFunctionImplementationTests;
 import h08.implementations.MyStringFunctionImplementationTests;

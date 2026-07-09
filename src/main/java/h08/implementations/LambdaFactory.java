@@ -1,9 +1,9 @@
 package h08.implementations;
 
-import h08.functions.MyStringVariadicFunction;
-import h08.functions.MyStringBiFunction;
-import h08.functions.MyStringFunction;
-import h08.functions.MyStringSupplier;
+import h08.interfaces.MyStringVariadicFunction;
+import h08.interfaces.MyStringBiFunction;
+import h08.interfaces.MyStringFunction;
+import h08.interfaces.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 

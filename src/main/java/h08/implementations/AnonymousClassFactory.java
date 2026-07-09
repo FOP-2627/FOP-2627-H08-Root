@@ -1,7 +1,7 @@
 package h08.implementations;
 
-import h08.functions.MyStringBiFunction;
-import h08.functions.MyStringFunction;
+import h08.interfaces.MyStringBiFunction;
+import h08.interfaces.MyStringFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 

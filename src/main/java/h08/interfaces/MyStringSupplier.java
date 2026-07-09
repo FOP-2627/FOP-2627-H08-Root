@@ -1,4 +1,4 @@
-package h08.functions;
+package h08.interfaces;
 
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 

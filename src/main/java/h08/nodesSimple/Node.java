@@ -1,6 +1,6 @@
 package h08.nodesSimple;
 
-import h08.functions.MyStringFunction;
+import h08.interfaces.MyStringFunction;
 
 /**
  * Represents a string expression which can be evaluated to its result.

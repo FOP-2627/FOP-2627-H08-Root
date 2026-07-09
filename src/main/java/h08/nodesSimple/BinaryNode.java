@@ -1,6 +1,6 @@
 package h08.nodesSimple;
 
-import h08.functions.MyStringBiFunction;
+import h08.interfaces.MyStringBiFunction;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**

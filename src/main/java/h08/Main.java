@@ -1,6 +1,6 @@
 package h08;
 
-import h08.functions.*;
+import h08.interfaces.*;
 import h08.implementations.*;
 import h08.implementations.classes.*;
 import h08.nodesSimple.*;

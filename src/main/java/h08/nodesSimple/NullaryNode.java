@@ -1,6 +1,6 @@
 package h08.nodesSimple;
 
-import h08.functions.MyStringSupplier;
+import h08.interfaces.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**

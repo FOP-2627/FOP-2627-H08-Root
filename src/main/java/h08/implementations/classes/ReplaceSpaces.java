@@ -1,6 +1,6 @@
 package h08.implementations.classes;
 
-import h08.functions.MyStringBiFunction;
+import h08.interfaces.MyStringBiFunction;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired("H8.3.4")
