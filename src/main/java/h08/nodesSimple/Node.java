@@ -1,5 +1,7 @@
 package h08.nodesSimple;
 
+import h08.functions.MyStringFunction;
+
 /**
  * Represents a string expression which can be evaluated to its result.
  * Implementors will provide evaluation logic depending on their operand count.
@@ -13,4 +15,11 @@ public interface Node {
      */
     String evaluate();
 
+    static Node[] forEachNode(MyStringFunction function, Node... nodes) {
+        Node[] result = new Node[nodes.length];
+        for (int i = 0; i < nodes.length; i++) {
+            result[i] = new UnaryNode(function, nodes[i]);
+        }
+        return result;
+    }
 }

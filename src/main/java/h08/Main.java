@@ -4,7 +4,6 @@ import h08.functions.*;
 import h08.implementations.*;
 import h08.implementations.classes.*;
 import h08.nodesSimple.*;
-import h08.nodesComplex.*;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 import org.tudalgo.algoutils.student.test.StudentTestUtils;
@@ -62,12 +61,6 @@ public class Main {
         Node paperNode = PaperFormatter.formatPaper(title, authors, sections);
         System.out.println("Result of the formatter: ");
         System.out.println(paperNode.evaluate());
-
-        // test implementation of chain node
-        Node chainResult = MyChainedFunction.boldHeading(new NullaryNode(LambdaFactory.hello()));
-        String chainFormatted = chainResult.evaluate();
-        System.out.println("Result of the chain function: " + chainFormatted);
-        testStringEquals("# **Hello**", chainFormatted);
     }
 
     /**

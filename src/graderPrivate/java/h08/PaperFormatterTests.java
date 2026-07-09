@@ -1,6 +1,5 @@
 package h08;
 
-import h08.nodesComplex.PaperFormatter;
 import org.apache.commons.lang3.function.TriFunction;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

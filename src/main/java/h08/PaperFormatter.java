@@ -1,11 +1,17 @@
-package h08.nodesComplex;
+package h08;
 
-import h08.implementations.*;
-import h08.implementations.classes.*;
-import h08.nodesSimple.*;
+import h08.implementations.LambdaFactory;
+import h08.implementations.MethodReferences;
+import h08.implementations.classes.Acronym;
+import h08.implementations.classes.Italic;
+import h08.implementations.classes.JoinWithSpaces;
+import h08.nodesSimple.Node;
+import h08.nodesSimple.UnaryNode;
+import h08.nodesSimple.VariadicNode;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-public final class PaperFormatter {
+public class PaperFormatter {
 
     @DoNotTouch
     private PaperFormatter() {
@@ -25,7 +31,7 @@ public final class PaperFormatter {
             title
         );
         Node fullTitle = new VariadicNode(
-            new JoinWithSpaces(),
+            LambdaFactory.join(""),
             acronym,
             () -> ": ",
             titleString
@@ -52,8 +58,11 @@ public final class PaperFormatter {
 
         Node sectionsText =
             new VariadicNode(
-                LambdaFactory.join("\n# Section\n"),
-                sections
+                LambdaFactory.join("\n\n"),
+                Node.forEachNode(
+                    section -> "## Section\n" + section,
+                    sections
+                )
             );
 
         return new VariadicNode(

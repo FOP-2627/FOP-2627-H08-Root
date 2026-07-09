@@ -1,7 +1,5 @@
 package h08;
 
-import h08.nodesComplex.MyChainedFunction;
-import h08.nodesSimple.ChainNode;
 import h08.nodesSimple.Node;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
