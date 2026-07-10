@@ -1,6 +1,7 @@
 package h08.nodesSimple;
 
 import h08.interfaces.MyStringFunction;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
  * Represents a string expression which can be evaluated to its result.
@@ -15,6 +16,7 @@ public interface Node {
      */
     String evaluate();
 
+    @StudentImplementationRequired("H8.6")
     static Node[] forEachNode(MyStringFunction function, Node... nodes) {
         Node[] result = new Node[nodes.length];
         for (int i = 0; i < nodes.length; i++) {

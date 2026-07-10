@@ -19,6 +19,7 @@ public class PaperFormatter {
         throw new UnsupportedOperationException("do not instantiate helper class");
     }
 
+    @StudentImplementationRequired("H8.7.1")
     public static Node formatTitle(
         Node[] title
     ) {
@@ -40,6 +41,7 @@ public class PaperFormatter {
         return new UnaryNode(MethodReferences.heading(), fullTitle);
     }
 
+    @StudentImplementationRequired("H8.7.2")
     public static Node formatPaper(
         Node[] title,
         Node[] authors,
