@@ -44,7 +44,7 @@ public final class AnonymousClassFactory {
         };
     }
 
-    @StudentImplementationRequired("H8.3.3")
+    @StudentImplementationRequired("H8.3.4")
     public static MyStringBiFunction replace(String target) {
         return new MyStringBiFunction() {
             @Override

@@ -30,8 +30,8 @@ public final class MethodReferences {
     }
 
     @StudentCreationRequired("H8.3.3")
-    public static MyStringBiFunction replaceSpaces() {
-        return Methods::replaceSpaces;
+    public static MyStringBiFunction replaceOLD() {
+        return Methods::replaceOLD;
     }
 
     @StudentCreationRequired("H8.4.2")

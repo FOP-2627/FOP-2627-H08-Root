@@ -54,8 +54,8 @@ public final class Methods {
      * @return the modified text
      */
     @StudentImplementationRequired("H8.3.3")
-    public static String replaceSpaces(String text, String replacement) {
-        return text.replace(" ", replacement);
+    public static String replaceOLD(String text, String replacement) {
+        return text.replace("OLD", replacement);
     }
 
     /**

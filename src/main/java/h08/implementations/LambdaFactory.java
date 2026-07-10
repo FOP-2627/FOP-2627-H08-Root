@@ -38,7 +38,7 @@ public final class LambdaFactory {
         };
     }
 
-    @StudentImplementationRequired("H8.3.3")
+    @StudentImplementationRequired("H8.3.4")
     public static MyStringBiFunction replace(String target) {
         return (String text, String replacement) -> {
             return text.replace(target, replacement);
