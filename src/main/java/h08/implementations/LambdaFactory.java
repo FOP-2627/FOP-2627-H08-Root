@@ -17,13 +17,8 @@ public final class LambdaFactory {
     }
 
     @StudentImplementationRequired("H8.1.2")
-    public static MyStringSupplier hello() {
-        return () -> "Hello";
-    }
-
-    @StudentImplementationRequired("H8.1.2")
-    public static MyStringSupplier world() {
-        return () -> "World";
+    public static MyStringSupplier helloWorld() {
+        return () -> "Hello World!";
     }
 
     @StudentImplementationRequired("H8.2.2")

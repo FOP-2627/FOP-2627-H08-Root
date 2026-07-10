@@ -34,11 +34,11 @@ public class Main {
         MyStringFunction headingLambda = LambdaFactory.heading();
         MyStringFunction headingAnonClass = AnonymousClassFactory.heading();
 
-        String expected = "# Hello World";
-        testStringEquals(expected, headingMethods.apply("Hello World"));
-        testStringEquals(expected, headingClass.apply("Hello World"));
-        testStringEquals(expected, headingLambda.apply("Hello World"));
-        testStringEquals(expected, headingAnonClass.apply("Hello World"));
+        String expected = "# Hello World!";
+        testStringEquals(expected, headingMethods.apply("Hello World!"));
+        testStringEquals(expected, headingClass.apply("Hello World!"));
+        testStringEquals(expected, headingLambda.apply("Hello World!"));
+        testStringEquals(expected, headingAnonClass.apply("Hello World!"));
 
         // test implementation of email formatter
         Node[] title = {
