@@ -1,10 +1,11 @@
 package h08.nodesSimple;
 
 import h08.interfaces.MyStringBiFunction;
+import h08.interfaces.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
- * A node that applies a StringBiFunction to two operands.
+ * A node that supplies a string value with two operands (binary operation): {@link MyStringBiFunction}.
  */
 public class BinaryNode implements Node {
 
@@ -23,6 +24,11 @@ public class BinaryNode implements Node {
         this.rhs = rhs;
     }
 
+    /**
+     * Evaluates both operands and applies the binary function to their results.
+     *
+     * @return the result of the binary function application
+     */
     @StudentImplementationRequired("H8.5.2")
     @Override
     public String evaluate() {

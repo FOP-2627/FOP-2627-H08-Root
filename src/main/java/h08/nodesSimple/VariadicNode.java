@@ -1,10 +1,12 @@
 package h08.nodesSimple;
 
+import h08.interfaces.MyStringBiFunction;
 import h08.interfaces.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
- * A node that applies a StringArrayFunction to an arbitrary amount of operands.
+ * A node that supplies a string value with an arbitrary amount of operands(variadic operation):
+ * {@link MyStringVariadicFunction}.
  */
 public class VariadicNode implements Node {
 
@@ -20,6 +22,11 @@ public class VariadicNode implements Node {
         this.operands = operands;
     }
 
+    /**
+     * Evaluates all operands and applies the variadic function to their results.
+     *
+     * @return the result of the variadic function application
+     */
     @StudentImplementationRequired("H8.5.3")
     @Override
     public String evaluate() {

@@ -4,7 +4,7 @@ import h08.interfaces.MyStringSupplier;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
- * A node that supplies a string value without any operands (nullary operation).
+ * A node that supplies a string value without any operands (nullary operation): {@link MyStringSupplier}.
  */
 public class NullaryNode implements Node {
 
@@ -17,6 +17,11 @@ public class NullaryNode implements Node {
         this.supplier = supplier;
     }
 
+    /**
+     * Invokes the supplier and returns its value.
+     *
+     * @return the supplied string
+     */
     @StudentImplementationRequired("H8.5.4")
     @Override
     public String evaluate() {

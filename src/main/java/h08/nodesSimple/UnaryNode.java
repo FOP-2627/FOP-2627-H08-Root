@@ -1,10 +1,11 @@
 package h08.nodesSimple;
 
+import h08.interfaces.MyStringBiFunction;
 import h08.interfaces.MyStringFunction;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
- * A node that applies a unary StringFunction to one operand.
+ * A node that supplies a string value with one operand (unary operation): {@link MyStringFunction}.
  */
 public class UnaryNode implements Node {
 
@@ -20,6 +21,11 @@ public class UnaryNode implements Node {
         this.operand = operand;
     }
 
+    /**
+     * Evaluates the operand and applies the unary function to its result.
+     *
+     * @return the result of the unary function application
+     */
     @StudentImplementationRequired("H8.5.1")
     @Override
     public String evaluate() {

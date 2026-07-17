@@ -6,6 +6,9 @@ import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 @SuppressWarnings("DuplicatedCode")
 public final class Methods {
 
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
     @DoNotTouch
     private Methods() {
         // do not instantiate helper class
@@ -13,10 +16,11 @@ public final class Methods {
     }
 
     /**
-     * Creates a Markdown header from the input string
+     * Creates a Markdown heading from the input string.
+     * A Markdown heading is a string that starts with a hash symbol (#) followed by a space and the heading text.
      *
-     * @param text the text to be converted to a header
-     * @return the text formatted as a Markdown header (# text)
+     * @param text the text to be converted to a heading
+     * @return the text formatted as a Markdown heading (# text)
      */
     @StudentImplementationRequired("H8.2.2")
     public static String heading(String text) {
@@ -24,7 +28,8 @@ public final class Methods {
     }
 
     /**
-     * Creates a Markdown bold text from the input string
+     * Creates a Markdown bold text from the input string.
+     * Markdown bold text is surrounded by "**".
      *
      * @param text the text to be made bold
      * @return the text formatted as bold (**text**)
@@ -47,7 +52,7 @@ public final class Methods {
     }
 
     /**
-     * Replaces occurrences of a substring in a string
+     * Replaces occurrences of the substring "OLD" in a string with a replacement
      *
      * @param text        the original text
      * @param replacement the replacement text (not used in this signature, but for method reference pattern)
@@ -59,7 +64,9 @@ public final class Methods {
     }
 
     /**
-     * Creates an acronym from an array of strings
+     * Creates an acronym from an array of strings using title case.
+     * An acronym is the concatenation of the starting characters of each word. Title case means that only
+     * capital words are considered for the acronym.
      *
      * @param words the input words
      * @return the acronym formed from first letters of each word
@@ -76,7 +83,7 @@ public final class Methods {
     }
 
     /**
-     * Joins strings with a separator
+     * Joins strings with a spaces
      *
      * @param words the input words
      * @return the words joined with spaces

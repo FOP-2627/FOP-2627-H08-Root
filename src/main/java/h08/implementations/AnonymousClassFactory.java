@@ -8,12 +8,21 @@ import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 @SuppressWarnings({"Convert2Lambda", "unused"})
 public final class AnonymousClassFactory {
 
+    /**
+     * Private constructor to prevent instantiation of this utility class.
+     */
     @DoNotTouch
     private AnonymousClassFactory() {
         // do not instantiate helper class
         throw new UnsupportedOperationException("do not instantiate helper class");
     }
 
+    /**
+     * Returns a function that creates a Markdown heading from the input string.
+     * A Markdown heading is a string that starts with a hash symbol (#) followed by a space and the heading text.
+     *
+     * @return function that formats the text as a Markdown heading (# text)
+     */
     @StudentImplementationRequired("H8.2.2")
     public static MyStringFunction heading() {
         return new MyStringFunction() {
@@ -24,6 +33,11 @@ public final class AnonymousClassFactory {
         };
     }
 
+    /**
+     * Returns a function that creates bold Markdown text from the input string.
+     *
+     * @return function that formats the text as bold (**text**)
+     */
     @StudentImplementationRequired("H8.2.3")
     public static MyStringFunction bold() {
         return new MyStringFunction() {
@@ -34,6 +48,11 @@ public final class AnonymousClassFactory {
         };
     }
 
+    /**
+     * Returns a binary function that concatenates two strings.
+     *
+     * @return function that concatenates its two inputs
+     */
     @StudentImplementationRequired("H8.3.2")
     public static MyStringBiFunction concat() {
         return new MyStringBiFunction() {
@@ -44,6 +63,12 @@ public final class AnonymousClassFactory {
         };
     }
 
+    /**
+     * Returns a binary function that replaces occurrences of a target substring.
+     *
+     * @param target the substring to replace
+     * @return function that replaces {@code target} in the input text
+     */
     @StudentImplementationRequired("H8.3.4")
     public static MyStringBiFunction replace(String target) {
         return new MyStringBiFunction() {
