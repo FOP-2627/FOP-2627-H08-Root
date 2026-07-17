@@ -59,7 +59,7 @@ public class Main {
             () -> "The laser was the first device to produce coherent electromagnetic waves."
         };
         Node paperNode = PaperFormatter.formatPaper(title, authors, sections);
-        
+
         System.out.println("Result of the formatter: ");
         System.out.println(paperNode.evaluate());
     }
