@@ -4,9 +4,9 @@ import h08.interfaces.*;
 import h08.implementations.*;
 import h08.implementations.classes.*;
 import h08.nodesSimple.*;
-import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 import org.tudalgo.algoutils.student.test.StudentTestUtils;
+import static org.tudalgo.algoutils.student.test.StudentTestUtils.testEquals;
 
 /**
  * Main entry point in executing the program.
@@ -35,10 +35,10 @@ public class Main {
         MyStringFunction headingAnonClass = AnonymousClassFactory.heading();
 
         String expected = "# Hello World!";
-        testStringEquals(expected, headingMethods.apply("Hello World!"));
-        testStringEquals(expected, headingClass.apply("Hello World!"));
-        testStringEquals(expected, headingLambda.apply("Hello World!"));
-        testStringEquals(expected, headingAnonClass.apply("Hello World!"));
+        testEquals(expected, headingMethods.apply("Hello World!"));
+        testEquals(expected, headingClass.apply("Hello World!"));
+        testEquals(expected, headingLambda.apply("Hello World!"));
+        testEquals(expected, headingAnonClass.apply("Hello World!"));
 
         // test implementation of email formatter
         Node[] title = {
@@ -62,19 +62,6 @@ public class Main {
 
         System.out.println("Result of the formatter: ");
         System.out.println(paperNode.evaluate());
-    }
-
-    /**
-     * Tests if the two supplied strings are equal.
-     * If they are, the method returns normally.
-     * If they are not equal, the method terminates the program printing the two values.
-     *
-     * @param expected the string value the result is expected to be
-     * @param actual   the actually computed value to be tested
-     */
-    @DoNotTouch
-    private static void testStringEquals(String expected, String actual) {
-        StudentTestUtils.testEquals(expected, actual);
     }
 
 }
