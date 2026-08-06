@@ -4,7 +4,7 @@ import h08.interfaces.MyStringBiFunction;
 import h08.interfaces.MyStringFunction;
 import h08.interfaces.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
-import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
+import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 @SuppressWarnings("unused")
 public final class MethodReferences {
@@ -24,7 +24,7 @@ public final class MethodReferences {
      *
      * @return function that formats the text as a Markdown heading (# text)
      */
-    @StudentCreationRequired("H8.2.2")
+    @StudentImplementationRequired("H8.2.2")
     public static MyStringFunction heading() {
         return Methods::heading;
     }
@@ -34,7 +34,7 @@ public final class MethodReferences {
      *
      * @return function that concatenates its two inputs
      */
-    @StudentCreationRequired("H8.3.2")
+    @StudentImplementationRequired("H8.3.2")
     public static MyStringBiFunction concat() {
         return Methods::concat;
     }
@@ -44,7 +44,7 @@ public final class MethodReferences {
      *
      * @return function that replaces {@code OLD} in the input text
      */
-    @StudentCreationRequired("H8.3.3")
+    @StudentImplementationRequired("H8.3.3")
     public static MyStringBiFunction replaceOLD() {
         return Methods::replaceOLD;
     }
@@ -54,7 +54,7 @@ public final class MethodReferences {
      *
      * @return function that forms an acronym from the first letters of capitalized words
      */
-    @StudentCreationRequired("H8.4.2")
+    @StudentImplementationRequired("H8.4.2")
     public static MyStringVariadicFunction acronym() {
         return Methods::acronym;
     }
@@ -64,7 +64,7 @@ public final class MethodReferences {
      *
      * @return function that joins the input strings with spaces
      */
-    @StudentCreationRequired("H8.4.3")
+    @StudentImplementationRequired("H8.4.3")
     public static MyStringVariadicFunction joinWithSpaces() {
         return Methods::joinWithSpaces;
     }
