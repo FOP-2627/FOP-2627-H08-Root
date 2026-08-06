@@ -6,6 +6,7 @@ import h08.interfaces.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
+@SuppressWarnings("unused")
 public final class MethodReferences {
 
     /**
@@ -26,16 +27,6 @@ public final class MethodReferences {
     @StudentCreationRequired("H8.2.2")
     public static MyStringFunction heading() {
         return Methods::heading;
-    }
-
-    /**
-     * Returns a function that creates bold Markdown text from the input string.
-     *
-     * @return function that formats the text as bold (**text**)
-     */
-    @StudentCreationRequired("H8.2.3")
-    public static MyStringFunction bold() {
-        return Methods::bold;
     }
 
     /**

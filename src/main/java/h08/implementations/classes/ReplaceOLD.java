@@ -9,7 +9,7 @@ public class ReplaceOLD implements MyStringBiFunction {
     /**
      * Replaces occurrences of the substring {@code OLD}.
      *
-     * @param text the text to process
+     * @param text        the text to process
      * @param replacement the replacement text
      * @return the text with {@code OLD} replaced
      */

@@ -2,6 +2,7 @@ package h08.implementations;
 
 import h08.interfaces.MyStringBiFunction;
 import h08.interfaces.MyStringFunction;
+import h08.interfaces.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
@@ -34,21 +35,6 @@ public final class AnonymousClassFactory {
     }
 
     /**
-     * Returns a function that creates bold Markdown text from the input string.
-     *
-     * @return function that formats the text as bold (**text**)
-     */
-    @StudentImplementationRequired("H8.2.3")
-    public static MyStringFunction bold() {
-        return new MyStringFunction() {
-            @Override
-            public String apply(String text) {
-                return "**" + text + "**";
-            }
-        };
-    }
-
-    /**
      * Returns a binary function that concatenates two strings.
      *
      * @return function that concatenates its two inputs
@@ -75,6 +61,22 @@ public final class AnonymousClassFactory {
             @Override
             public String apply(String text, String replacement) {
                 return text.replace(target, replacement);
+            }
+        };
+    }
+
+    /**
+     * Returns a variadic function that joins strings with the given delimiter.
+     *
+     * @param delimiter the string used between elements
+     * @return function that joins the input strings with {@code delimiter}
+     */
+    @StudentImplementationRequired("H8.4.3")
+    public static MyStringVariadicFunction join(String delimiter) {
+        return new MyStringVariadicFunction() {
+            @Override
+            public String apply(String[] words) {
+                return String.join(delimiter, words);
             }
         };
     }

@@ -6,6 +6,7 @@ import h08.implementations.classes.*;
 import h08.nodesSimple.*;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 import org.tudalgo.algoutils.student.test.StudentTestUtils;
+
 import static org.tudalgo.algoutils.student.test.StudentTestUtils.testEquals;
 
 /**

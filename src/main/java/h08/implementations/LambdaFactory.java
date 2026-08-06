@@ -7,7 +7,7 @@ import h08.interfaces.MyStringVariadicFunction;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
-@SuppressWarnings({"CodeBlock2Expr", "unused", "JavaExistingMethodCanBeUsed", "DuplicatedCode"})
+@SuppressWarnings({"CodeBlock2Expr", "unused", "DuplicatedCode"})
 public final class LambdaFactory {
 
     /**
@@ -40,15 +40,6 @@ public final class LambdaFactory {
         return text -> "# " + text;
     }
 
-    /**
-     * Returns a function that creates bold Markdown text from the input string.
-     *
-     * @return function that formats the text as bold (**text**)
-     */
-    @StudentImplementationRequired("H8.2.3")
-    public static MyStringFunction bold() {
-        return text -> "**" + text + "**";
-    }
 
     /**
      * Returns a binary function that concatenates two strings.

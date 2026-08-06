@@ -5,7 +5,7 @@ import org.tudalgo.algoutils.student.annotation.StudentCreationRequired;
 
 @StudentCreationRequired("H8.3.2")
 public class Concat implements MyStringBiFunction {
-    
+
     /**
      * Concatenates the two input strings.
      *
