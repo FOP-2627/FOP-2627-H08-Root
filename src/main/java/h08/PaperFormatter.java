@@ -29,7 +29,7 @@ public class PaperFormatter {
      * @param title the title words as nodes
      * @return a node evaluating to the formatted title
      */
-    @StudentImplementationRequired("H8.7.1")
+    @StudentImplementationRequired("H8.6.1")
     public static Node formatTitle(
         Node[] title
     ) {
@@ -62,7 +62,7 @@ public class PaperFormatter {
      * @param sections the paper sections as nodes
      * @return a node evaluating to the formatted paper
      */
-    @StudentImplementationRequired("H8.7.2")
+    @StudentImplementationRequired("H8.6.2")
     public static Node formatPaper(
         Node[] title,
         Node[] authors,

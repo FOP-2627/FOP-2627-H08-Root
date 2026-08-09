@@ -25,7 +25,7 @@ public interface Node {
      * @param nodes    the nodes to which the function will be applied
      * @return an array of {@link UnaryNode} instances, each representing the application of the function to a node
      */
-    @StudentImplementationRequired("H8.6")
+    @StudentImplementationRequired("H8.5.4")
     static Node[] forEachNode(MyStringFunction function, Node... nodes) {
         Node[] result = new Node[nodes.length];
         for (int i = 0; i < nodes.length; i++) {
