@@ -6,7 +6,6 @@ import h08.implementations.MyStringBiFunctionImplementationTests;
 import h08.implementations.MyStringFunctionImplementationTests;
 import h08.nodesSimple.VariadicNodeTests;
 import h08.nodesSimple.BinaryNodeTests;
-import h08.nodesSimple.ChainNodeTests;
 import h08.nodesSimple.UnaryNodeTests;
 import org.sourcegrade.jagr.api.rubric.Criterion;
 import org.sourcegrade.jagr.api.rubric.JUnitTestRef;
@@ -17,190 +16,208 @@ import static org.tudalgo.algoutils.tutor.general.jagr.RubricUtils.criterion;
 
 public class H08_RubricProviderPrivate implements RubricProvider {
 
-    private static final Criterion H1 = Criterion.builder()
-        .shortDescription("H8.1 | Nullstellige Operationen (Konstanten)")
+    private static final Criterion H1_1 = Criterion.builder()
+        .shortDescription("H1.1 | Functional Interface: Virtuelle Teilchen werden real")
         .addChildCriteria(
-            criterion("Das Interface MyDoubleSupplier und die Methode get sind korrekt deklariert", 1,
+            criterion("Das Interface MyStringSupplier und die Methode get sind korrekt deklariert", 1,
                 JUnitTestRef.ofMethod(() -> MyStringSupplierTests.class.getDeclaredMethod("testClassDefinition")),
                 JUnitTestRef.ofMethod(() -> MyStringSupplierTests.class.getDeclaredMethod("testMethodDefinition_get")))
         ).build();
 
-    private static final Criterion H2_1 = Criterion.builder()
-        .shortDescription("H8.2.1 | Functional Interface für einstellige Operationen")
+    private static final Criterion H1_2 = Criterion.builder()
+        .shortDescription("\"Hello World\": Auf den Schultern von Riesen")
         .addChildCriteria(
-            criterion("Das Interface MyDoubleFunction und die Methode apply sind korrekt deklariert", 1,
+            criterion("Die Implementierung des Strings \"Hello World\" via. Klasse HelloWorld und Lambda ist korrekt", 1),
+            criterion("Das Lambda ist nicht in Kurzform", -1)
+        ).build();
+
+    private static final Criterion H1 = Criterion.builder()
+        .shortDescription("H8.1 | Nullstellige Operationen: Big Bang")
+        .addChildCriteria(H1_1, H1_2)
+        .build();
+
+    private static final Criterion H2_1 = Criterion.builder()
+        .shortDescription("H8.2.1 | Functional Interface: Actio und Reactio ")
+        .addChildCriteria(
+            criterion("Das Interface MyStringFunction und die Methode apply sind korrekt deklariert", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionTests.class.getDeclaredMethod("testClassDefinition")),
                 JUnitTestRef.ofMethod(() -> MyStringFunctionTests.class.getDeclaredMethod("testMethodDefinition_apply")))
         ).build();
 
     private static final Criterion H2_2 = Criterion.builder()
-        .shortDescription("H8.2.2 | MyDoubleFunction Interface implementieren")
+        .shortDescription("H8.2.2 | heading: Das Hashtag der Wissenschaft")
         .addChildCriteria(
-            criterion("Die Methode sqr ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testMethodImpl", double.class))),
-            criterion("Die Quadrat-Implementierung via. Klasse Sqr ist korrekt", 1,
+            criterion("Die Heading-Implementierungen via. Klasse Heading und Methode heading sind korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double.class))),
-            criterion("Die Quadrat-Implementierung via. anonyme Klasse ist korrekt", 1,
+            criterion("Die Heading-Implementierung via. anonyme Klasse ist korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testAnonymousClassImpl", double.class))),
-            criterion("Die Quadrat-Implementierung via. Lambda ist korrekt", 1,
+            criterion("Die Heading-Implementierungen via. Lambda und Methodenreferenz ist korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double.class))),
-            criterion("Die Wurzel-Implementierung via. Methodenreferenz ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testMethodReferenceImpl", double.class))),
             criterion("Das Lambda ist nicht in Kurzform", -1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testVA")))
         ).build();
 
+    private static final Criterion H2_3 = Criterion.builder()
+        .shortDescription("H8.2.3| bold: Wenn Strings anfangen, wichtig zu tun")
+        .addChildCriteria(
+            criterion("Die Bold-Implementierungen via. Klasse Bold und Methode bold sind korrekt", 1)
+        ).build();
+
+    private static final Criterion H2_4 = Criterion.builder()
+        .shortDescription("H8.2.4| italic: Krümmung der Raumzeit ohne Löcher")
+        .addChildCriteria(
+            criterion("Die Klasse Italic ist korrekt implementiert", 1)
+        ).build();
+
     private static final Criterion H2 = Criterion.builder()
-        .shortDescription("H8.2 | Einstellige Operationen")
-        .addChildCriteria(H2_1, H2_2)
+        .shortDescription("H8.2 | Einstellige Operationen: Die erste Wechselwirkung")
+        .addChildCriteria(H2_1, H2_2, H2_3, H2_4)
         .build();
 
     private static final Criterion H3_1 = Criterion.builder()
-        .shortDescription("H8.3.1 | Functional Interface für zweistellige Operationen")
+        .shortDescription("H8.3.1 | Functional Interface: Zwei Operanden betreten den Raum")
         .addChildCriteria(
-            criterion("Das Interface MyDoubleBiFunction und die Methode apply sind korrekt deklariert", 1,
+            criterion("Das Interface MyStringBiFunction und die Methode apply sind korrekt deklariert", 1,
                 JUnitTestRef.ofMethod(() -> MyStringBiFunctionTests.class.getDeclaredMethod("testClassDefinition")),
                 JUnitTestRef.ofMethod(() -> MyStringBiFunctionTests.class.getDeclaredMethod("testMethodDefinition_apply")))
         ).build();
 
     private static final Criterion H3_2 = Criterion.builder()
-        .shortDescription("H8.3.2 | MyDoubleBiFunction Interface implementieren")
+        .shortDescription("H8.3.2 | concat: Makroskopische Verkettung")
         .addChildCriteria(
-            criterion("Die Methode sub ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringBiFunctionImplementationTests.class.getDeclaredMethod("testMethodImpl", double.class, double.class))),
-            criterion("Die Subtraktion-Implementierung in der Klasse Sub ist korrekt", 1,
+            criterion("Die Konkatenation-Implementierungen via. Klasse Concat und Methode concat sind korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringBiFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double.class, double.class))),
-            criterion("Die Subtraktion-Implementierung via. anonyme Klasse ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringBiFunctionImplementationTests.class.getDeclaredMethod("testAnonymousClassImpl", double.class, double.class))),
-            criterion("Die Subtraktion-Implementierung via. Lambda ist korrekt", 1,
+            criterion("Die Konkatenation-Implementierungen via. Lambda, Methodenreferenz und anonyme Klasse sind korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringBiFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double.class, double.class))),
             criterion("Das Lambda ist nicht in Langform", -1,
                 JUnitTestRef.ofMethod(() -> MyStringBiFunctionImplementationTests.class.getDeclaredMethod("testVA")))
         ).build();
 
+    private static final Criterion H3_3 = Criterion.builder()
+        .shortDescription("H8.3.3 | replaceOLD: Geschichte wird überschrieben")
+        .addChildCriteria(
+            criterion("Die Implementierungen der replaceOLD-Operation via. Klasse ReplaceOLD, Methode replaceOLD und Methodenreferenz sind korrekt", 1)
+        )
+        .build();
+
+    private static final Criterion H3_4 = Criterion.builder()
+        .shortDescription("H8.3.4 | replace: Lokale Realitätstheorie")
+        .addChildCriteria(
+            criterion("Die Implementierungen der replace-Operation via. anonyme Klasse und Lambda sind korrekt", 1),
+            criterion("Das Lambda ist nicht in Langform", -1)
+        )
+        .build();
+
     private static final Criterion H3 = Criterion.builder()
-        .shortDescription("H8.3 | Zweistellige Operationen")
-        .addChildCriteria(H3_1, H3_2)
+        .shortDescription("H8.3 | Zweistellige Operationen: Paarbindung in der Stringdomäne")
+        .addChildCriteria(H3_1, H3_2, H3_3, H3_4)
         .build();
 
     private static final Criterion H4_1 = Criterion.builder()
-        .shortDescription("H8.4.1 | Functional Interface für mehrstellige Operationen")
+        .shortDescription("H8.4.1 | Functional Interface: Theory of Everything")
         .addChildCriteria(
-            criterion("Das Interface MyDoubleArrayFunction und die Methode apply sind korrekt deklariert", 1,
+            criterion("Das Interface MyStrinVariadicFunction und die Methode apply sind korrekt deklariert", 1,
                 JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionTests.class.getDeclaredMethod("testClassDefinition")),
                 JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionTests.class.getDeclaredMethod("testMethodDefinition_apply")))
         ).build();
 
     private static final Criterion H4_2 = Criterion.builder()
-        .shortDescription("H8.4.2 | Mehrstelliges Produkt")
+        .shortDescription("H8.4.2 | acronym: Ein Titel findet sich nicht von allein")
         .addChildCriteria(
-            criterion("Die Methode prod ist korrekt", 1,
-                JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testMethodImpl", double[].class))),
-            criterion("Die Produkt-Implementierung in der Klasse Prod ist korrekt", 1,
+            criterion("Die Akronym-Implementierungen via. Klasse Acronym und Methode acronym sind korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double[].class))),
-            criterion("Die Produkt-Implementierung via. Lambda ist korrekt", 1,
+            criterion("Die Akronym-Implementierung via. Lambda und Methodenreferenz ist korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double[].class))),
             criterion("Das Lambda ist nicht in Langform", -1,
                 JUnitTestRef.ofMethod(() -> MyStringVariadicFunctionImplementationTests.class.getDeclaredMethod("testVA")))
         ).build();
 
+    private static final Criterion H4_3 = Criterion.builder()
+        .shortDescription("H8.4.3 | joinWithSpaces: Kollaps vieler Wörter zu einem Zustand")
+        .addChildCriteria(
+            criterion("Die Implementierungen der JoinWithSpaces-Operation via. Klasse JoinWithSpaces, Methode joinWithSpaces und Methodenreferenz sind korrekt", 1)
+        )
+        .build();
+
+    private static final Criterion H4_4 = Criterion.builder()
+        .shortDescription("H8.4.4 | join: Trennzeichen als Fundamentalkonstante")
+        .addChildCriteria(
+            criterion("Die Join-Implementierungen via. anonyme Klasse und Lambda sind korrekt", 1),
+            criterion("Das Lambda ist nicht in Langform", -1)
+        )
+        .build();
+
     private static final Criterion H4 = Criterion.builder()
-        .shortDescription("H8.4 | Mehrstellige Operationen")
-        .addChildCriteria(H4_1, H4_2)
+        .shortDescription("H8.4 | Mehrstellige Operationen: Vielteilchenphysik für Strings")
+        .addChildCriteria(H4_1, H4_2, H4_3, H4_4)
         .build();
 
     private static final Criterion H5_1 = Criterion.builder()
-        .shortDescription("H8.5.1 | Node für einstellige Operationen")
+        .shortDescription("H8.5.1 | Unary Node: Ein Zustand, eine Änderung")
         .addChildCriteria(
             criterion("evaluate gibt das korrekte Ergebnis zurück", 1,
                 JUnitTestRef.ofMethod(() -> UnaryNodeTests.class.getDeclaredMethod("testEvaluate", double.class)))
         ).build();
 
     private static final Criterion H5_2 = Criterion.builder()
-        .shortDescription("H8.5.2 | Node für zweistellige Operationen")
+        .shortDescription("H8.5.2 | Binary Node: Die klassische Zweikörpernäherung")
         .addChildCriteria(
-            criterion("evaluate gibt das korrekte Ergebnis bei einer kommutativen Operation zurück", 1,
+            criterion("evaluate gibt das korrekte Ergebnis zurück wenn der linke und rechte Operand gleich sind", 1,
                 JUnitTestRef.ofMethod(() -> BinaryNodeTests.class.getDeclaredMethod("testEvaluate_commutative", double.class, double.class))),
-            criterion("evaluate gibt das korrekte Ergebnis bei einer nicht kommutativen Operation zurück", 1,
+            criterion("evaluate gibt das korrekte Ergebnis zurück wenn der linke und rechte Operand nicht gleich sind", 1,
                 JUnitTestRef.ofMethod(() -> BinaryNodeTests.class.getDeclaredMethod("testEvaluate_nonCommutative", double.class, double.class)))
         ).build();
 
     private static final Criterion H5_3 = Criterion.builder()
-        .shortDescription("H8.5.3 | Node für mehrstellige Operationen")
+        .shortDescription("H8.5.3 | Variadic Node: Dreikörperproblem ")
         .addChildCriteria(
-            criterion("evaluate gibt das korrekte Ergebnis bei einer assoziativen Operation zurück", 1,
+            criterion("evaluate gibt das korrekte Ergebnis zurück wenn alle Operanden gleich sind", 1,
                 JUnitTestRef.ofMethod(() -> VariadicNodeTests.class.getDeclaredMethod("testEvaluate_associative", double[].class))),
-            criterion("evaluate gibt das korrekte Ergebnis bei einer nicht assoziativen Operation zurück", 1,
+            criterion("evaluate gibt das korrekte Ergebnis zurück wenn alle Operanden unterschiedlich sind", 1,
                 JUnitTestRef.ofMethod(() -> VariadicNodeTests.class.getDeclaredMethod("testEvaluate_nonAssociative", double[].class)))
         ).build();
 
+    private static final Criterion H5_4 = Criterion.builder()
+        .shortDescription("H8.5.4 | forEachNode: Teilchenverschränkung")
+        .addChildCriteria(
+            criterion("forEachNode erstellt ein Array von Nodes das die länge des übergebenen Arrays hat", 1),
+            criterion("Alle Nodes des Rückgabearrays wenden die übergebene Funktion an", 1),
+            criterion("forEachNode verwendet jede Node des Eingabearrays genau einmal", 1)
+        )
+        .build();
+
     private static final Criterion H5 = Criterion.builder()
-        .shortDescription("H8.5 | Ausdrucksbäume konstruieren")
-        .addChildCriteria(H5_1, H5_2, H5_3)
+        .shortDescription("H8.5 | Baum Nodes: Stringmodelle in freier Wildbahn")
+        .addChildCriteria(H5_1, H5_2, H5_3, H5_4)
         .build();
 
     private static final Criterion H6_1 = Criterion.builder()
-        .shortDescription("H8.6.1 | Seitenlänge: Abstand zwischen zwei Punkten")
+        .shortDescription("H8.6.1 | Paper-Titel: Titelbildung mit akademischer Gravitation")
         .addChildCriteria(
-            criterion("Die zurückgegebene Node berechnet die korrekte Distanz für ax < bx & ay < by", 1,
+            criterion("Die zurückgegebene Node erstellt das korrekte Akronym des Titels", 1,
                 JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testPointDistance1", double.class, double.class))),
-            criterion("Die zurückgegebene Node berechnet die korrekte Distanz für ax > bx & ay > by", 1,
+            criterion("Die zurückgegebene Node formatiert den kompletten Titel korrekt", 1,
                 JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testPointDistance2", double.class, double.class)))
         ).build();
 
     private static final Criterion H6_2 = Criterion.builder()
-        .shortDescription("H8.6.2 | Halber Umfang eines Dreiecks")
+        .shortDescription("H8.6.2 | Komplettes Paper: Das komplette Paper in Stringraumzeit")
         .addChildCriteria(
-            criterion("Die zurückgegebene Node berechnet korrekte den halben Umfang eines gleichseitigen Dreiecks", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHalfTrianglePerimeter1"))),
-            criterion("Die zurückgegebene Node berechnet korrekte den halben Umfang eines stumpfwinkligen Dreiecks", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHalfTrianglePerimeter2")))
-        ).build();
+            criterion("Die zurückgegebene Node formatiert den Titel korrekt", 1),
+            criterion("Die zurückgegebene Node formatiert die Autoren korrekt", 1),
+            criterion("Die zurückgegebene Node formatiert die Textsektionen korrekt", 1),
+            criterion("Die zurückgegebene Node setzt Titel, Autoren und Textsektion richtig zusammen", 1)
 
-    private static final Criterion H6_3 = Criterion.builder()
-        .shortDescription("H8.6.3 | Flächenberechnung mit dem Satz des Heron")
-        .addChildCriteria(
-            criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt 0 beim Dreieck AAA", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_same"))),
-            criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt 0 bei einem Dreieck mit 180° Winkel (\"degeneriertes Dreieck\")", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_flat"))),
-            criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt bei einem Dreieck mit Hypotenuse c", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_hypoC"))),
-            criterion("Die zurückgegebene Node berechnet den korrekten Flächeninhalt bei einem Dreieck mit Hypotenuse a", 1,
-                JUnitTestRef.ofMethod(() -> PaperFormatterTests.class.getDeclaredMethod("testHeron_hypoA")))
         ).build();
 
     private static final Criterion H6 = Criterion.builder()
-        .shortDescription("H8.6 | Satz des Heron")
-        .addChildCriteria(H6_1, H6_2, H6_3)
-        .build();
-
-    private static final Criterion H7_1 = Criterion.builder()
-        .shortDescription("H8.7.1 | Klasse ChainNode")
-        .addChildCriteria(
-            criterion("evaluate berechnet das korrekte Ergebnis, wenn es nur eine Operation gibt", 1,
-                JUnitTestRef.ofMethod(() -> ChainNodeTests.class.getDeclaredMethod("testEvaluate_oneOp", double.class))),
-            criterion("evaluate berechnet das korrekte Ergebnis, wenn es mehrere nicht kommutative Operationen gibt", 1,
-                JUnitTestRef.ofMethod(() -> ChainNodeTests.class.getDeclaredMethod("testEvaluate_nonCommutativeOps", double.class)))
-        ).build();
-
-    private static final Criterion H7_2 = Criterion.builder()
-        .shortDescription("H8.7.2 | ChainNode verwenden")
-        .addChildCriteria(
-            criterion("Die zurückgegebene Node berechnet das korrekte Ergebnis", 1,
-                JUnitTestRef.ofMethod(() -> MyChainedFunctionTests.class.getDeclaredMethod("testAdd2Sqrt", double.class))),
-            criterion("Die zurückgegebene Node ist keine ChainNode", -1,
-                JUnitTestRef.ofMethod(() -> MyChainedFunctionTests.class.getDeclaredMethod("testVA")))
-        ).build();
-
-    private static final Criterion H7 = Criterion.builder()
-        .shortDescription("H8.7 | Unary Chain")
-        .addChildCriteria(H7_1, H7_2)
+        .shortDescription("H8.6 | Paper formatieren: Stringtheorie wird zitierfähig")
+        .addChildCriteria(H6_1, H6_2)
         .build();
 
     private static final Rubric RUBRIC = Rubric.builder()
-        .title("H08 | Arithmetische Ausdrücke")
-        .addChildCriteria(H1, H2, H3, H4, H5, H6, H7)
+        .title("H08 | Stringtheorie für Anfänger mit Klebestiften")
+        .addChildCriteria(H1, H2, H3, H4, H5, H6)
         .build();
 
     @Override
