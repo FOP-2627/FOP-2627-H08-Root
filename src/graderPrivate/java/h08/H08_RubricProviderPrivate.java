@@ -51,7 +51,7 @@ public class H08_RubricProviderPrivate implements RubricProvider {
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testClassImpl", double.class))),
             criterion("Die Heading-Implementierung via. anonyme Klasse ist korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testAnonymousClassImpl", double.class))),
-            criterion("Die Heading-Implementierungen via. Lambda und Methodenreferenz ist korrekt", 1,
+            criterion("Die Heading-Implementierungen via. Lambda und Methodenreferenz sind korrekt", 1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testLambdaImpl", double.class))),
             criterion("Das Lambda ist nicht in Kurzform", -1,
                 JUnitTestRef.ofMethod(() -> MyStringFunctionImplementationTests.class.getDeclaredMethod("testVA")))
@@ -169,7 +169,7 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         ).build();
 
     private static final Criterion H5_3 = Criterion.builder()
-        .shortDescription("H8.5.3 | Variadic Node: Dreikörperproblem ")
+        .shortDescription("H8.5.3 | Variadic Node: Dreikörperproblem")
         .addChildCriteria(
             criterion("evaluate gibt das korrekte Ergebnis zurück wenn alle Operanden gleich sind", 1,
                 JUnitTestRef.ofMethod(() -> VariadicNodeTests.class.getDeclaredMethod("testEvaluate_associative", double[].class))),
@@ -207,7 +207,6 @@ public class H08_RubricProviderPrivate implements RubricProvider {
             criterion("Die zurückgegebene Node formatiert die Autoren korrekt", 1),
             criterion("Die zurückgegebene Node formatiert die Textsektionen korrekt", 1),
             criterion("Die zurückgegebene Node setzt Titel, Autoren und Textsektion richtig zusammen", 1)
-
         ).build();
 
     private static final Criterion H6 = Criterion.builder()
