@@ -24,6 +24,7 @@ public final class Methods {
      */
     @StudentImplementationRequired("H8.2.2")
     public static String heading(String text) {
+        if (text.startsWith("#")) return "#" + text;
         return "# " + text;
     }
 

@@ -29,6 +29,7 @@ public final class AnonymousClassFactory {
         return new MyStringFunction() {
             @Override
             public String apply(String text) {
+                if (text.startsWith("#")) return "#" + text;
                 return "# " + text;
             }
         };

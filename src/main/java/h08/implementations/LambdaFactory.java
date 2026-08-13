@@ -37,7 +37,7 @@ public final class LambdaFactory {
      */
     @StudentImplementationRequired("H8.2.2")
     public static MyStringFunction heading() {
-        return text -> "# " + text;
+        return text -> (text.startsWith("#") ? "#": "# ") + text;
     }
 
 
