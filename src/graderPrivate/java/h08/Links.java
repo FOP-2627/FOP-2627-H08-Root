@@ -1,18 +1,16 @@
 package h08;
 
+import h08.implementations.AnonymousClassFactory;
 import h08.implementations.LambdaFactory;
+import h08.implementations.MethodReferences;
 import kotlin.Pair;
 import org.tudalgo.algoutils.tutor.general.match.MatchingUtils;
 import org.tudalgo.algoutils.tutor.general.reflections.*;
-import spoon.reflect.code.CtLambda;
-import spoon.reflect.code.CtReturn;
+import spoon.reflect.code.*;
 
 import java.io.IOException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -73,13 +71,36 @@ public class Links {
             .orElseThrow(() -> new RuntimeException("Could not find method " + name + " in " + typeLink.name()));
     }
 
-    public static Method mthFromLambdaFactory(String name, Class<?>... paramTypes) {
-        return Arrays.stream(LambdaFactory.class.getDeclaredMethods())
+    private static Method mthFrom(Class<?> clazz, String name, Class<?>... paramTypes) {
+        return Arrays.stream(clazz.getDeclaredMethods())
             .filter(mth ->
                 mth.getName().equals(name)
                     && Arrays.equals(mth.getParameterTypes(), paramTypes)
             ).findFirst()
-            .orElseThrow(() -> new RuntimeException("Unable to find method " + name + " in LambdaFactory"));
+            .orElseThrow(() -> new RuntimeException("Unable to find method " + name + " in " + clazz.getName()));
+    }
+
+    public static Method mthFromAnonFactory(String name, Class<?>... paramTypes) {
+        return mthFrom(AnonymousClassFactory.class, name, paramTypes);
+    }
+
+    public static Method mthFromLambdaFactory(String name, Class<?>... paramTypes) {
+        return mthFrom(LambdaFactory.class, name, paramTypes);
+    }
+
+    public static Method mthFromMthRef(String name, Class<?>... paramTypes) {
+        return mthFrom(MethodReferences.class, name, paramTypes);
+    }
+
+    private static List<? extends CtExpression<?>> getReturnedExpressions(Method mth) {
+        return BasicMethodLink.of(mth)
+            .getCtElement()
+            .getBody()
+            .getStatements()
+            .stream()
+            .filter(CtReturn.class::isInstance)
+            .map(c -> ((CtReturn<?>) c).getReturnedExpression())
+            .toList();
     }
 
     public static CtLambda<?> getReturnedLambda(Method mth) {
@@ -93,5 +114,21 @@ public class Links {
             .filter(CtLambda.class::isInstance)
             .findFirst()
             .orElseThrow(() -> new RuntimeException("No return statement returning a lambda expression found in " + mth.getName()));
+    }
+
+    public static CtNewClass<?> getRetClass(Method mth) {
+        return (CtNewClass<?>) getReturnedExpressions(mth)
+            .stream()
+            .filter(CtNewClass.class::isInstance)
+            .findFirst()
+            .orElseThrow(() -> new RuntimeException("No return statement returning an anonymous class found in " + mth.getName()));
+    }
+
+    public static CtExecutableReferenceExpression<?, ?> getRetRef(Method mth) {
+        return (CtExecutableReferenceExpression<?, ?>) getReturnedExpressions(mth)
+            .stream()
+            .filter(CtExecutableReferenceExpression.class::isInstance)
+            .findFirst()
+            .orElseThrow(() -> new RuntimeException("No return statement returning a method reference found in " + mth.getName()));
     }
 }

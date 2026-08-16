@@ -39,31 +39,46 @@ public class H08_RubricProviderPrivate implements RubricProvider {
     private static final Criterion H2_1 = Criterion.builder()
         .shortDescription("H8.2.1 | Functional Interface: Actio und Reactio ")
         .addChildCriteria(
-            criterion("Das Interface MyStringFunction und die Methode apply sind korrekt deklariert", 1
+            criterion("Das Interface MyStringFunction und die Methode apply sind korrekt deklariert", 1,
+                JUnitTestRef.ofClass(() -> H8_2._1.class)
         )).build();
 
     private static final Criterion H2_2 = Criterion.builder()
         .shortDescription("H8.2.2 | heading: Das Hashtag der Wissenschaft")
         .addChildCriteria(
-            criterion("Die Heading-Implementierungen via. Klasse Heading und Methode heading sind korrekt", 1
+            criterion("Die Heading-Implementierungen via. Klasse Heading und Methode heading sind korrekt", 1,
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("testClass")),
+                    JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("testMethod"))
+                )
             ),
-            criterion("Die Heading-Implementierung via. anonyme Klasse ist korrekt", 1
+            criterion("Die Heading-Implementierung via. anonyme Klasse ist korrekt", 1,
+                JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("testAnon"))
             ),
-            criterion("Die Heading-Implementierungen via. Lambda und Methodenreferenz sind korrekt", 1
+            criterion("Die Heading-Implementierungen via. Lambda und Methodenreferenz sind korrekt", 1,
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("testLambda")),
+                    JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("testRef"))
+                )
             ),
-            criterion("Das Lambda ist nicht in Kurzform", -1
+            criterion("Das Lambda ist nicht in Kurzform", -1,
+                JUnitTestRef.ofMethod(() -> H8_2._2.class.getDeclaredMethod("requirements"))
             )).build();
 
     private static final Criterion H2_3 = Criterion.builder()
         .shortDescription("H8.2.3| bold: Wenn Strings anfangen, wichtig zu tun")
         .addChildCriteria(
-            criterion("Die Bold-Implementierungen via. Klasse Bold und Methode bold sind korrekt", 1)
+            criterion("Die Bold-Implementierungen via. Klasse Bold und Methode bold sind korrekt", 1,
+                JUnitTestRef.ofClass(() -> H8_2._3.class)
+            )
         ).build();
 
     private static final Criterion H2_4 = Criterion.builder()
         .shortDescription("H8.2.4| italic: Krümmung der Raumzeit ohne Löcher")
         .addChildCriteria(
-            criterion("Die Klasse Italic ist korrekt implementiert", 1)
+            criterion("Die Klasse Italic ist korrekt implementiert", 1,
+                JUnitTestRef.ofClass(() -> H8_2._4.class)
+            )
         ).build();
 
     private static final Criterion H2 = Criterion.builder()
