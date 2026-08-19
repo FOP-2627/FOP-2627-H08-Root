@@ -17,7 +17,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertC
 
 @TestForSubmission
 public class H8_2 {
-    private final TypeLink stringFnLink = Links.classLink("h08.interfaces.MyStringFunction");
+    private final TypeLink strFnLink = Links.classLink("h08.interfaces.MyStringFunction");
 
     private void assertFunctionality(String[][] input, Function<String, Object> fn) {
         for (String[] pair: input) {
@@ -39,7 +39,7 @@ public class H8_2 {
     class _1 {
         @Test
         void test() {
-            Links.methodLink(stringFnLink, "apply", String.class, String.class);
+            Links.methodLink(strFnLink, "apply", String.class, String.class);
         }
     }
 
@@ -55,7 +55,7 @@ public class H8_2 {
         @Test
         void testClass() {
             final var classLink = Links.classLink("h08.implementations.classes.Heading");
-            assertCorrectInterfaces(classLink, stringFnLink);
+            assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
             assertFunctionality(input, x -> {
@@ -76,13 +76,13 @@ public class H8_2 {
         void testAnon() {
             var mth = Links.mthFromAnonFactory("heading");
             // compiler should assert everything else such as the anonymous class implementing the interface
-            assertEquals(stringFnLink.reflection(), mth.getReturnType(), emptyContext(), r -> "Incorrect return type.");
+            assertEquals(strFnLink.reflection(), mth.getReturnType(), emptyContext(), r -> "Incorrect return type.");
 
             var anon = Links.getRetClass(mth);
             var anonMth = anon.getAnonymousClass().getMethod("apply", anon.getFactory().Class().get(String.class).getReference()).getReference().getActualMethod();
             // we get class loader conflicts (?) otherwise
             anonMth.setAccessible(true);
-            // if students delete the given method we can't really recover since anonymous classes don't have constructors and we want to obtain an object in a somewhat sensible way
+            // if students delete the given method we can't really recover since anonymous classes don't have constructors, and we want to obtain an object in a somewhat sensible way
             // so we link against the method stub
             Object instance = AnonymousClassFactory.heading();
             assertFunctionality(input, x -> invokeWrapped(instance, anonMth, x));
@@ -91,14 +91,14 @@ public class H8_2 {
         @Test
         void testLambda() throws NoSuchMethodException {
             var mth = Links.mthFromLambdaFactory("heading");
-            var actualFnClass = stringFnLink.reflection();
+            var actualFnClass = strFnLink.reflection();
 
             assertEquals(actualFnClass, mth.getReturnType(), emptyContext(), r -> "Return type is incorrect.");
 
             Object lambda = LambdaFactory.heading();
             // check should never fail but doesn't hurt
             if (!actualFnClass.isInstance(lambda))
-                fail(emptyContext(), r -> "Returned object was not of type " + stringFnLink.name());
+                fail(emptyContext(), r -> "Returned object was not of type " + strFnLink.name());
 
             var lMth = actualFnClass.getMethod("apply", String.class);
             assertFunctionality(input, x -> invokeWrapped(lambda, lMth, x));
@@ -137,7 +137,7 @@ public class H8_2 {
         @Test
         void testClass() {
             final var classLink = Links.classLink("h08.implementations.classes.Bold");
-            assertCorrectInterfaces(classLink, stringFnLink);
+            assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
             assertFunctionality(input, x -> {
@@ -167,7 +167,7 @@ public class H8_2 {
         @Test
         void testClass() {
             final var classLink = Links.classLink("h08.implementations.classes.Italic");
-            assertCorrectInterfaces(classLink, stringFnLink);
+            assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
             assertFunctionality(input, x -> {

@@ -100,13 +100,20 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.3.2 | concat: Makroskopische Verkettung")
         .addChildCriteria(
             criterion("Die Konkatenation-Implementierungen via. Klasse Concat und Methode concat sind korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_3._2.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("testClass")),
+                    JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("testMethod"))
+                )
             ),
             criterion("Die Konkatenation-Implementierungen via. Lambda, Methodenreferenz und anonyme Klasse sind korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_3._2.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("testLambda")),
+                    JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("testRef")),
+                    JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("testRef"))
+                )
             ),
             criterion("Das Lambda ist nicht in Langform", -1,
-                JUnitTestRef.ofClass(() -> H8_3._2.class)
+                JUnitTestRef.ofMethod(() -> H8_3._2.class.getDeclaredMethod("requirements"))
             )
         ).build();
 
@@ -122,10 +129,13 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.3.4 | replace: Lokale Realitätstheorie")
         .addChildCriteria(
             criterion("Die Implementierungen der replace-Operation via. anonyme Klasse und Lambda sind korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_3._4.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_3._4.class.getDeclaredMethod("testAnon")),
+                    JUnitTestRef.ofMethod(() -> H8_3._4.class.getDeclaredMethod("testLambda"))
+                )
             ),
             criterion("Das Lambda ist nicht in Langform", -1,
-                JUnitTestRef.ofClass(() -> H8_3._4.class)
+                JUnitTestRef.ofMethod(() -> H8_3._4.class.getDeclaredMethod("requirements"))
             )
         ).build();
 
