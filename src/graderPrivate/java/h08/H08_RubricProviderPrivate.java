@@ -156,13 +156,19 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.4.2 | acronym: Ein Titel findet sich nicht von allein")
         .addChildCriteria(
             criterion("Die Akronym-Implementierungen via. Klasse Acronym und Methode acronym sind korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_4._2.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_4._2.class.getDeclaredMethod("testClass")),
+                    JUnitTestRef.ofMethod(() -> H8_4._2.class.getDeclaredMethod("testMethod"))
+                )
             ),
             criterion("Die Akronym-Implementierung via. Lambda und Methodenreferenz ist korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_4._2.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_4._2.class.getDeclaredMethod("testLambda")),
+                    JUnitTestRef.ofMethod(() -> H8_4._2.class.getDeclaredMethod("testRef"))
+                )
             ),
             criterion("Das Lambda ist nicht in Langform", -1,
-                JUnitTestRef.ofClass(() -> H8_4._2.class)
+                JUnitTestRef.ofMethod(() -> H8_4._2.class.getDeclaredMethod("requirements"))
             )
         ).build();
 

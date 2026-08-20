@@ -6,7 +6,6 @@ import h08.implementations.Methods;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
-import org.tudalgo.algoutils.tutor.general.assertions.Context;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.util.function.BiFunction;
@@ -23,17 +22,13 @@ public class H8_3 {
     private final TypeLink strBiFnLink = Links.classLink("h08.interfaces.MyStringBiFunction");
 
     private void assertFunctionality(String[][] input, BiFunction<String, String, Object> fn) {
-        assertFunctionality(input, contextBuilder(), fn);
-    }
-
-    private void assertFunctionality(String[][] input, Context.Builder<?> builder, BiFunction<String, String, Object> fn) {
         for (String[] tuple: input) {
             var expected = tuple[2];
             var actual = fn.apply(tuple[0], tuple[1]);
             assertEquals(
                 expected,
                 actual,
-                builder
+                contextBuilder()
                     .add("input 1", tuple[0])
                     .add("input 2", tuple[1])
                     .add("expected output", tuple[2])
