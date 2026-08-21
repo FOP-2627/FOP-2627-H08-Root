@@ -7,6 +7,7 @@ import kotlin.Pair;
 import kotlin.Triple;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.contextBuilder;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
+@TestForSubmission
 public class H8_4 {
     private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
 
