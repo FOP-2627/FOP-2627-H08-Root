@@ -1,14 +1,40 @@
 package h08;
 
+import h08.implementations.LambdaFactory;
+import h08.implementations.Methods;
+import kotlin.Pair;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
-import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.assertTrue;
-import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
+import java.util.List;
+import java.util.function.Function;
+
+import static h08.TestUtils.assertRef;
+import static h08.TestUtils.invokeWrapped;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.contextBuilder;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
 public class H8_4 {
-        private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
+    private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
+
+    private void assertFunctionality(List<Pair<String[], String>> input, Function<String[], Object> fn) {
+        for (var pair: input) {
+            var arg = pair.component1();
+            var expected = pair.component2();
+            var actual = fn.apply(arg);
+            assertEquals(
+                expected,
+                actual,
+                contextBuilder()
+                    .add("input", arg)
+                    .add("expected output", expected)
+                    .build(),
+                r -> "Returned value was incorrect."
+            );
+        }
+    }
 
     @Nested
     class _1 {
@@ -20,24 +46,52 @@ public class H8_4 {
 
     @Nested
     class _2 {
+        // TODO: more test cases
+        private final List<Pair<String[], String>> input = List.of(
+            new Pair<>(new String[]{"Light", "Amplification", "by", "Stimulated", "Emission",
+                "of", "Radiation"}, "LASER"),
+            new Pair<>(new String[]{}, "")
+        );
+
         @Test
         void testClass() {
-            throw new RuntimeException("TODO");
+            final var classLink = Links.classLink("h08.implementations.classes.Acronym");
+            assertCorrectInterfaces(classLink, strVarFnLink);
+            var applyLink = Links.methodLink(classLink, "apply", String.class, String[].class);
+            var constructor = Links.constructorLink(classLink);
+            assertFunctionality(input,x -> {
+                try {
+                    return applyLink.invoke(constructor.invoke(), (Object) x);
+                } catch (Throwable e) {
+                    throw new RuntimeException(e);
+                }
+            });
         }
 
         @Test
-        void testLambda() {
-            throw new RuntimeException("TODO");
+        void testLambda() throws NoSuchMethodException {
+            var mth = Links.mthFromLambdaFactory("acronym");
+            var actualFnClass = strVarFnLink.reflection();
+
+            assertEquals(actualFnClass, mth.getReturnType(), emptyContext(), r -> "Return type is incorrect.");
+
+            Object lambda = LambdaFactory.acronym();
+            // check should never fail but doesn't hurt
+            if (!actualFnClass.isInstance(lambda))
+                fail(emptyContext(), r -> "Returned object was not of type " + strVarFnLink.name());
+
+            var lMth = actualFnClass.getMethod("apply", String[].class);
+            assertFunctionality(input, x -> invokeWrapped(lambda, lMth, (Object) x));
         }
 
         @Test
         void testMethod() {
-            throw new RuntimeException("TODO");
+            assertFunctionality(input, Methods::acronym);
         }
 
         @Test
         void testRef() {
-            throw new RuntimeException("TODO");
+            assertRef("acronym");
         }
 
         @Test

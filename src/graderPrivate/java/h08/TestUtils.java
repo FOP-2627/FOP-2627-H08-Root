@@ -4,7 +4,10 @@ import spoon.reflect.code.CtLambda;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
+import java.util.stream.Collectors;
+
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.assertEquals;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
 
 public class TestUtils {
     public static boolean lambdaIsShort(CtLambda<?> lambda) {
@@ -29,5 +32,13 @@ public class TestUtils {
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static void assertRef(String name) {
+        var mth = Links.mthFromMthRef(name);
+        var ref = Links.getRetRef(mth);
+        var expected = "Methods::" + name;
+        var actual = ref.toString().chars().mapToObj(c -> (char) c).filter(c -> !Character.isWhitespace(c)).map(String::valueOf).collect(Collectors.joining());
+        assertEquals(expected, actual, emptyContext(), r -> "Referenced method was incorrect.");
     }
 }

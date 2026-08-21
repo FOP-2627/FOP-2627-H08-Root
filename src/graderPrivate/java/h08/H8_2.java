@@ -11,6 +11,7 @@ import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static h08.TestUtils.assertRef;
 import static h08.TestUtils.invokeWrapped;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
@@ -106,15 +107,10 @@ public class H8_2 {
 
         @Test
         void testRef() {
-            var mth = Links.mthFromMthRef("heading");
-            var ref = Links.getRetRef(mth);
-            // sheet is currently a bit unclear, assume the ref should be for Methods::heading
-            var expected = "Methods::heading";
-            var actual = ref.toString().chars().mapToObj(c -> (char) c).filter(c -> !Character.isWhitespace(c)).map(String::valueOf).collect(Collectors.joining());
             // cleaner implementation, but jagr is buggy
             // var actual = ref.getExecutable().getActualMethod();
             // var expected = Methods.class.getMethod("heading", String.class);
-            assertEquals(expected, actual, emptyContext(), r -> "Referenced method was incorrect.");
+            assertRef("heading");
         }
 
         @Test

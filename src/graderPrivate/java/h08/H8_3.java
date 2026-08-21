@@ -12,6 +12,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static h08.TestUtils.assertRef;
 import static h08.TestUtils.invokeWrapped;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
@@ -110,11 +111,7 @@ public class H8_3 {
 
         @Test
         void testRef() {
-            var mth = Links.mthFromMthRef("concat");
-            var ref = Links.getRetRef(mth);
-            var expected = "Methods::concat";
-            var actual = ref.toString().chars().mapToObj(c -> (char) c).filter(c -> !Character.isWhitespace(c)).map(String::valueOf).collect(Collectors.joining());
-            assertEquals(expected, actual, emptyContext(), r -> "Referenced method was incorrect.");
+            assertRef("concat");
         }
 
         @Test
@@ -157,11 +154,7 @@ public class H8_3 {
 
         @Test
         void testRef() {
-            var mth = Links.mthFromMthRef("replaceOLD");
-            var ref = Links.getRetRef(mth);
-            var expected = "Methods::replaceOLD";
-            var actual = ref.toString().chars().mapToObj(c -> (char) c).filter(c -> !Character.isWhitespace(c)).map(String::valueOf).collect(Collectors.joining());
-            assertEquals(expected, actual, emptyContext(), r -> "Referenced method was incorrect.");
+            assertRef("replaceOLD");
         }
     }
 
