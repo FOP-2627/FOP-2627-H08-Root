@@ -184,10 +184,13 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.4.4 | join: Trennzeichen als Fundamentalkonstante")
         .addChildCriteria(
             criterion("Die Join-Implementierungen via. anonyme Klasse und Lambda sind korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_4._4.class)
+                JUnitTestRef.and(
+                    JUnitTestRef.ofMethod(() -> H8_4._4.class.getDeclaredMethod("testAnon")),
+                    JUnitTestRef.ofMethod(() -> H8_4._4.class.getDeclaredMethod("testLambda"))
+                )
             ),
             criterion("Das Lambda ist nicht in Langform", -1,
-                JUnitTestRef.ofClass(() -> H8_4._4.class)
+                JUnitTestRef.ofMethod(() -> H8_4._4.class.getDeclaredMethod("requirements"))
             )
         ).build();
 
