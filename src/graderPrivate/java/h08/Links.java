@@ -14,6 +14,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.fail;
+
 public class Links {
     private static final double MIN_SIMILARITY = 0.85;
 
@@ -32,7 +35,7 @@ public class Links {
                 .filter(clazz -> !TEST_CLASSES.contains(clazz.getName()))
                 .collect(Collectors.toUnmodifiableSet());
         } catch (IOException e) {
-            throw new RuntimeException(e); // should not happen
+            return fail(e, emptyContext(), r -> "Something was thrown"); // should not happen
         }
     }
 
@@ -44,7 +47,7 @@ public class Links {
             .map(Pair::getFirst)
             .findFirst()
             .map(BasicTypeLink::of)
-            .orElseThrow(() -> new RuntimeException("Could not find matching class for " + className));
+            .orElseThrow(() -> new AssertionError("Could not find matching class for " + className));
     }
 
     public static ConstructorLink constructorLink(TypeLink typeLink, Class<?>... paramTypes) {
@@ -55,7 +58,7 @@ public class Links {
                 .filter(method -> Arrays.equals(method.getParameterTypes(), paramTypes))
                 .findAny())
             .map(BasicConstructorLink::of)
-            .orElseThrow(() -> new RuntimeException("Couldn't find correct constructor in class " + typeLink.name()));
+            .orElseThrow(() -> new AssertionError("Couldn't find correct constructor in class " + typeLink.name()));
     }
 
     public static MethodLink methodLink(TypeLink typeLink, String name, Class<?> returnType, Class<?>... paramTypes) {
@@ -68,7 +71,7 @@ public class Links {
                 .filter(method -> Arrays.equals(method.getParameterTypes(), paramTypes))
                 .findAny())
             .map(BasicMethodLink::of)
-            .orElseThrow(() -> new RuntimeException("Could not find method " + name + " in " + typeLink.name()));
+            .orElseThrow(() -> new AssertionError("Could not find method " + name + " in " + typeLink.name()));
     }
 
     private static Method mthFrom(Class<?> clazz, String name, Class<?>... paramTypes) {
@@ -77,7 +80,7 @@ public class Links {
                 mth.getName().equals(name)
                     && Arrays.equals(mth.getParameterTypes(), paramTypes)
             ).findFirst()
-            .orElseThrow(() -> new RuntimeException("Unable to find method " + name + " in " + clazz.getName()));
+            .orElseThrow(() -> new AssertionError("Unable to find method " + name + " in " + clazz.getName()));
     }
 
     public static Method mthFromAnonFactory(String name, Class<?>... paramTypes) {
@@ -113,7 +116,7 @@ public class Links {
             .map(c -> ((CtReturn<?>) c).getReturnedExpression())
             .filter(CtLambda.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new RuntimeException("No return statement returning a lambda expression found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionError("No return statement returning a lambda expression found in " + mth.getName()));
     }
 
     public static CtNewClass<?> getRetClass(Method mth) {
@@ -121,7 +124,7 @@ public class Links {
             .stream()
             .filter(CtNewClass.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new RuntimeException("No return statement returning an anonymous class found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionError("No return statement returning an anonymous class found in " + mth.getName()));
     }
 
     public static CtExecutableReferenceExpression<?, ?> getRetRef(Method mth) {
@@ -129,6 +132,6 @@ public class Links {
             .stream()
             .filter(CtExecutableReferenceExpression.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new RuntimeException("No return statement returning a method reference found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionError("No return statement returning a method reference found in " + mth.getName()));
     }
 }

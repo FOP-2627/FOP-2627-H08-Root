@@ -3,12 +3,15 @@ package h08;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.fail;
+
 public class H8_5 {
     @Nested
     class _1 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 
@@ -16,7 +19,7 @@ public class H8_5 {
     class _2 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 
@@ -24,7 +27,7 @@ public class H8_5 {
     class _3 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 
@@ -32,7 +35,7 @@ public class H8_5 {
     class _4 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 }

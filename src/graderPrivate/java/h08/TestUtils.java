@@ -6,8 +6,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.stream.Collectors;
 
-import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.assertEquals;
-import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyContext;
+import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 public class TestUtils {
     public static boolean lambdaIsShort(CtLambda<?> lambda) {
@@ -30,7 +29,7 @@ public class TestUtils {
         try {
             return mth.invoke(instance, args);
         } catch (IllegalAccessException | InvocationTargetException e) {
-            throw new RuntimeException(e);
+            return fail(e, emptyContext(), r -> "Something was thrown");
         }
     }
 

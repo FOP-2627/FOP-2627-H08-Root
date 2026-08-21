@@ -63,7 +63,7 @@ public class H8_4 {
                 try {
                     return applyLink.invoke(constructor.invoke(), (Object) x);
                 } catch (Throwable e) {
-                    throw new RuntimeException(e);
+                    return fail(e, emptyContext(), r -> "Something was thrown");
                 }
             });
         }
@@ -106,7 +106,7 @@ public class H8_4 {
     class _3 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 
@@ -114,7 +114,7 @@ public class H8_4 {
     class _4 {
         @Test
         void test() {
-            throw new RuntimeException("TODO");
+            fail(emptyContext(), r -> "Something was thrown");
         }
     }
 }

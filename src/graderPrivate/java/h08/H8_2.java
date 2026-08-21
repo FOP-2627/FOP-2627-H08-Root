@@ -63,7 +63,7 @@ public class H8_2 {
                 try {
                     return applyLink.invoke(constructor.invoke(), x);
                 } catch (Throwable e) {
-                    throw new RuntimeException(e);
+                    return fail(e, emptyContext(), r -> "Something was thrown");
                 }
             });
         }
@@ -140,7 +140,7 @@ public class H8_2 {
                 try {
                     return applyLink.invoke(constructor.invoke(), x);
                 } catch (Throwable e) {
-                    throw new RuntimeException(e);
+                    return fail(e, emptyContext(), r -> "Something was thrown.");
                 }
             });
         }
@@ -170,7 +170,7 @@ public class H8_2 {
                 try {
                     return applyLink.invoke(constructor.invoke(), x);
                 } catch (Throwable e) {
-                    throw new RuntimeException(e);
+                    return fail(e, emptyContext(), r -> "Something was thrown.");
                 }
             });
         }
