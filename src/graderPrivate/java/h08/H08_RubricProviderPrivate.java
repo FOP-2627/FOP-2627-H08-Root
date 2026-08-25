@@ -252,10 +252,10 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.6.1 | Paper-Titel: Titelbildung mit akademischer Gravitation")
         .addChildCriteria(
             criterion("Die zurückgegebene Node erstellt das korrekte Akronym des Titels", 1,
-                JUnitTestRef.ofClass(() -> H8_6._1.class)
+                JUnitTestRef.ofMethod(() -> H8_6._1.class.getDeclaredMethod("testAcronym"))
             ),
             criterion("Die zurückgegebene Node formatiert den kompletten Titel korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_6._1.class)
+                JUnitTestRef.ofMethod(() -> H8_6._1.class.getDeclaredMethod("test"))
             )
         ).build();
 

@@ -2,6 +2,7 @@ package h08;
 
 import h08.implementations.LambdaFactory;
 import h08.implementations.MethodReferences;
+import h08.implementations.Methods;
 import h08.implementations.classes.Acronym;
 import h08.implementations.classes.Italic;
 import h08.implementations.classes.JoinWithSpaces;
@@ -35,6 +36,7 @@ public class PaperFormatter {
     ) {
         Node acronym = new VariadicNode(
             new Acronym(),
+            // Methods::acronym,
             title
         );
         Node titleString = new VariadicNode(
