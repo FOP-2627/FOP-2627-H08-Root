@@ -211,10 +211,10 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.5.2 | Binary Node: Die klassische Zweikörpernäherung")
         .addChildCriteria(
             criterion("evaluate gibt das korrekte Ergebnis zurück wenn der linke und rechte Operand gleich sind", 1,
-                JUnitTestRef.ofClass(() -> H8_5._2.class)
+                JUnitTestRef.ofMethod(() -> H8_5._2.class.getDeclaredMethod("testSame"))
             ),
             criterion("evaluate gibt das korrekte Ergebnis zurück wenn der linke und rechte Operand nicht gleich sind", 1,
-                JUnitTestRef.ofClass(() -> H8_5._2.class)
+                JUnitTestRef.ofMethod(() -> H8_5._2.class.getDeclaredMethod("testDiff"))
             )
         ).build();
 
@@ -222,24 +222,24 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.5.3 | Variadic Node: Dreikörperproblem")
         .addChildCriteria(
             criterion("evaluate gibt das korrekte Ergebnis zurück wenn alle Operanden gleich sind", 1,
-                JUnitTestRef.ofClass(() -> H8_5._3.class)
+                JUnitTestRef.ofMethod(() -> H8_5._3.class.getDeclaredMethod("testSame"))
             ),
             criterion("evaluate gibt das korrekte Ergebnis zurück wenn alle Operanden unterschiedlich sind", 1,
-                JUnitTestRef.ofClass(() -> H8_5._3.class)
+                JUnitTestRef.ofMethod(() -> H8_5._3.class.getDeclaredMethod("testDiff"))
             )
         ).build();
 
     private static final Criterion H5_4 = Criterion.builder()
         .shortDescription("H8.5.4 | forEachNode: Teilchenverschränkung")
         .addChildCriteria(
-            criterion("forEachNode erstellt ein Array von Nodes das die länge des übergebenen Arrays hat", 1,
-                JUnitTestRef.ofClass(() -> H8_5._4.class)
+            criterion("forEachNode erstellt ein Array an Nodes, das die Länge des übergebenen Arrays hat", 1,
+                JUnitTestRef.ofMethod(() -> H8_5._4.class.getDeclaredMethod("testLen"))
             ),
             criterion("Alle Nodes des Rückgabearrays wenden die übergebene Funktion an", 1,
-                JUnitTestRef.ofClass(() -> H8_5._4.class)
+                JUnitTestRef.ofMethod(() -> H8_5._4.class.getDeclaredMethod("testFn"))
             ),
             criterion("forEachNode verwendet jede Node des Eingabearrays genau einmal", 1,
-                JUnitTestRef.ofClass(() -> H8_5._4.class)
+                JUnitTestRef.ofMethod(() -> H8_5._4.class.getDeclaredMethod("testNodes"))
             )
         ).build();
 
