@@ -263,16 +263,16 @@ public class H08_RubricProviderPrivate implements RubricProvider {
         .shortDescription("H8.6.2 | Komplettes Paper: Das komplette Paper in Stringraumzeit")
         .addChildCriteria(
             criterion("Die zurückgegebene Node formatiert den Titel korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_6._2.class)
+                JUnitTestRef.ofMethod(() -> H8_6._2.class.getDeclaredMethod("testTitle"))
             ),
             criterion("Die zurückgegebene Node formatiert die Autoren korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_6._2.class)
+                JUnitTestRef.ofMethod(() -> H8_6._2.class.getDeclaredMethod("testAuthors"))
             ),
             criterion("Die zurückgegebene Node formatiert die Textsektionen korrekt", 1,
-                JUnitTestRef.ofClass(() -> H8_6._2.class)
+                JUnitTestRef.ofMethod(() -> H8_6._2.class.getDeclaredMethod("testText"))
             ),
             criterion("Die zurückgegebene Node setzt Titel, Autoren und Textsektion richtig zusammen", 1,
-                JUnitTestRef.ofClass(() -> H8_6._2.class)
+                JUnitTestRef.ofMethod(() -> H8_6._2.class.getDeclaredMethod("testCombination"))
             )
         ).build();
 
