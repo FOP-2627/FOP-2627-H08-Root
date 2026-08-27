@@ -8,6 +8,7 @@ import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
  * Implementors will provide evaluation logic depending on their operand count.
  * Can also act as a functional interface.
  */
+@FunctionalInterface
 public interface Node {
 
     /**
