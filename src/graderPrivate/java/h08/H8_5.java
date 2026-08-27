@@ -14,6 +14,7 @@ import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -74,7 +75,6 @@ public class H8_5 {
     class _1 {
         @Test
         void test() {
-            // TODO: more test cases
             // this constructor call is needed to prevent constantly returning the literal
             //noinspection StringOperationCanBeSimplified
             final String input = new String("67");
@@ -97,7 +97,6 @@ public class H8_5 {
     class _2 {
         private final TypeLink strBiFnLink = Links.classLink("h08.interfaces.MyStringBiFunction");
 
-        // TODO: more test cases
         private void test(String lhs, String rhs) {
             // given
             final var biFnMock = mock(strBiFnLink.reflection(), withSettings().defaultAnswer(invocation -> Arrays.stream(invocation.getArguments()).map(String.class::cast).collect(Collectors.joining())));
@@ -130,33 +129,38 @@ public class H8_5 {
     class _3 {
         private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
 
-        // TODO: more test cases
-        private final Function<String[], String> fn = arr -> String.join("", arr);
+        private final List<Function<String[], String>> fns = List.of(
+            arr -> String.join("", arr),
+            arr -> String.join("foobar", arr),
+            arr -> "constant string"
+        );
 
-        private void test(String[] input, Function<String[], String> fn) {
-            // given
-            final var varFnMock = mock(strVarFnLink.reflection(), withSettings().defaultAnswer(invocation -> fn.apply((String[]) invocation.getArguments()[0])));
-            final Node[] nodes = Arrays.stream(input).map(H8_5.this::mockNode).toArray(Node[]::new);
-            final var varNode = constructNode(VariadicNode.class, strVarFnLink.reflection(), varFnMock, nodes);
+        private void test(String[] input) {
+            for (var fn : fns) {
+                // given
+                final var varFnMock = mock(strVarFnLink.reflection(), withSettings().defaultAnswer(invocation -> fn.apply((String[]) invocation.getArguments()[0])));
+                final Node[] nodes = Arrays.stream(input).map(H8_5.this::mockNode).toArray(Node[]::new);
+                final var varNode = constructNode(VariadicNode.class, strVarFnLink.reflection(), varFnMock, nodes);
 
-            // when
-            final var result = varNode.evaluate();
+                // when
+                final var result = varNode.evaluate();
 
-            // then
-            final var expected = fn.apply(input);
-            assertEquals(expected, result, emptyContext(), r -> "evaluate returned a wrong value.");
-            assertSingleCalls(varFnMock, nodes, (Object) input);
+                // then
+                final var expected = fn.apply(input);
+                assertEquals(expected, result, emptyContext(), r -> "evaluate returned a wrong value.");
+                assertSingleCalls(varFnMock, nodes, (Object) input);
+            }
         }
 
         @Test
         void testSame() {
             var input = "67";
-            test(new String[]{input, input, input, input, input}, fn);
+            test(new String[]{input, input, input, input, input});
         }
 
         @Test
         void testDiff() {
-            test(new String[]{"foo", "bar", "lorem", "ipsum", "67"}, fn);
+            test(new String[]{"foo", "bar", "lorem", "ipsum", "67"});
         }
     }
 
@@ -164,10 +168,9 @@ public class H8_5 {
     class _4 {
         private final String name = "forEachNode";
 
-        // TODO: more test cases
         // returns fn, input, output
         private Triple<Object, Node[], Node[]> invoke() {
-            final var input = IntStream.range(0, 67).mapToObj(x -> mockNode(String.valueOf(x))).toArray(Node[]::new);
+            final var input = IntStream.range(0, 67).mapToObj(x -> mockNode("test" + x)).toArray(Node[]::new);
             final var fn = mock(strFnLink.reflection());
             try {
                 final var methodOpt = Arrays.stream(Node.class.getMethods())
@@ -199,7 +202,7 @@ public class H8_5 {
         void testFn() {
             final var tuple = invoke();
             final var fn = tuple.component1();
-            for (final Node node: tuple.component3())
+            for (final Node node : tuple.component3())
                 assertSame(fn, getField(node, "function"), emptyContext(), r -> "Returned array has incorrect length.");
         }
 

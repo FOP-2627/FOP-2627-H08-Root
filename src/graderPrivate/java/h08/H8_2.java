@@ -10,8 +10,8 @@ import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.util.function.Function;
 
+import static h08.TestUtils.assertLambdaIsShort;
 import static h08.TestUtils.assertRef;
-import static h08.TestUtils.invokeWrapped;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
@@ -20,16 +20,18 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertC
 public class H8_2 {
     private final TypeLink strFnLink = Links.classLink("h08.interfaces.MyStringFunction");
 
-    private void assertFunctionality(String[][] input, Function<String, Object> fn) {
-        for (String[] pair: input) {
-            var expected = pair[1];
-            var actual = fn.apply(pair[0]);
+    final String[] testCases = {"a", "", "# a", "**", "****", "*A*", "*A**A***A**A**A*A*A*A*A", "**A**"};
+
+    private void assertFunctionality(Function<String, String> oracle, silly<String, Object> fn) {
+        for (String input : testCases) {
+            var expected = oracle.apply(input);
+            var actual = fn.apply(input);
             assertEquals(
                 expected,
                 actual,
                 contextBuilder()
-                    .add("input", pair[0])
-                    .add("expected output", pair[1])
+                    .add("input", input)
+                    .add("expected output", expected)
                     .build(),
                 r -> "Returned value was incorrect."
             );
@@ -46,12 +48,7 @@ public class H8_2 {
 
     @Nested
     class _2 {
-        // TODO: add more test cases
-        final private String[][] input = {
-            {"a", "# a"},
-            {"", "# "},
-            {"# a", "## a"}
-        };
+        final Function<String, String> oracle = x -> (x.startsWith("#") ? "#" : "# ") + x;
 
         @Test
         void testClass() {
@@ -59,18 +56,12 @@ public class H8_2 {
             assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
-            assertFunctionality(input, x -> {
-                try {
-                    return applyLink.invoke(constructor.invoke(), x);
-                } catch (Throwable e) {
-                    return fail(e, emptyContext(), r -> "Something was thrown");
-                }
-            });
+            assertFunctionality(oracle, x -> applyLink.invoke(constructor.invoke(), x));
         }
 
         @Test
         void testMethod() {
-            assertFunctionality(input, Methods::heading);
+            assertFunctionality(oracle, Methods::heading);
         }
 
         @Test
@@ -86,7 +77,7 @@ public class H8_2 {
             // if students delete the given method we can't really recover since anonymous classes don't have constructors, and we want to obtain an object in a somewhat sensible way
             // so we link against the method stub
             Object instance = AnonymousClassFactory.heading();
-            assertFunctionality(input, x -> invokeWrapped(instance, anonMth, x));
+            assertFunctionality(oracle, x -> anonMth.invoke(instance, x));
         }
 
         @Test
@@ -102,7 +93,7 @@ public class H8_2 {
                 fail(emptyContext(), r -> "Returned object was not of type " + strFnLink.name());
 
             var lMth = actualFnClass.getMethod("apply", String.class);
-            assertFunctionality(input, x -> invokeWrapped(lambda, lMth, x));
+            assertFunctionality(oracle, x -> lMth.invoke(lambda, x));
         }
 
         @Test
@@ -115,20 +106,13 @@ public class H8_2 {
 
         @Test
         void requirements() {
-            var mth = Links.mthFromLambdaFactory("heading");
-            var lambda = Links.getReturnedLambda(mth);
-            assertTrue(TestUtils.lambdaIsShort(lambda), emptyContext(), r -> "Lambda was not short.");
+            assertLambdaIsShort("heading");
         }
     }
 
     @Nested
     class _3 {
-        // TODO: add more test cases
-        final String[][] input = {
-            {"a", "**a**"},
-            {"", "****"},
-            {"# a", "**# a**"}
-        };
+        final Function<String, String> oracle = x -> "**" + x + "**";
 
         @Test
         void testClass() {
@@ -136,29 +120,18 @@ public class H8_2 {
             assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
-            assertFunctionality(input, x -> {
-                try {
-                    return applyLink.invoke(constructor.invoke(), x);
-                } catch (Throwable e) {
-                    return fail(e, emptyContext(), r -> "Something was thrown.");
-                }
-            });
+            assertFunctionality(oracle, x -> applyLink.invoke(constructor.invoke(), x));
         }
 
         @Test
         void testMethod() {
-            assertFunctionality(input, Methods::bold);
+            assertFunctionality(oracle, Methods::bold);
         }
     }
 
     @Nested
     class _4 {
-        // TODO: add more test cases
-        final String[][] input = {
-            {"a", "*a*"},
-            {"", "**"},
-            {"# a", "*# a*"}
-        };
+        final Function<String, String> oracle = x -> "*" + x + "*";
 
         @Test
         void testClass() {
@@ -166,13 +139,7 @@ public class H8_2 {
             assertCorrectInterfaces(classLink, strFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String.class);
             var constructor = Links.constructorLink(classLink);
-            assertFunctionality(input, x -> {
-                try {
-                    return applyLink.invoke(constructor.invoke(), x);
-                } catch (Throwable e) {
-                    return fail(e, emptyContext(), r -> "Something was thrown.");
-                }
-            });
+            assertFunctionality(oracle, x -> applyLink.invoke(constructor.invoke(), x));
         }
     }
 }

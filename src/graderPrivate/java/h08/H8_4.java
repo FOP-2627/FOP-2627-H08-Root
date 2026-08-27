@@ -3,18 +3,17 @@ package h08;
 import h08.implementations.AnonymousClassFactory;
 import h08.implementations.LambdaFactory;
 import h08.implementations.Methods;
-import kotlin.Pair;
-import kotlin.Triple;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
+import org.tudalgo.algoutils.tutor.general.assertions.Context;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
-import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
+import static h08.TestUtils.assertLambdaIsLong;
 import static h08.TestUtils.assertRef;
-import static h08.TestUtils.invokeWrapped;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.contextBuilder;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
@@ -24,21 +23,39 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertC
 public class H8_4 {
     private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
 
-    private void assertFunctionality(List<Pair<String[], String>> input, Function<String[], Object> fn) {
-        for (var pair: input) {
-            var arg = pair.component1();
-            var expected = pair.component2();
-            var actual = fn.apply(arg);
+    private final String[][] testCases = {
+        {"Light", "Amplification", "by", "Stimulated", "Emission", "of", "Radiation"},
+        {"Light"},
+        {""},
+        {},
+        {"a", "b", "c", "d"},
+    };
+
+    private void assertFunctionality(Function<String[], String> oracle, silly<String[], Object> fn, Context.Builder<?> b) {
+        for (var input : testCases) {
+            var expected = oracle.apply(input);
+            var actual = fn.apply(input);
             assertEquals(
                 expected,
                 actual,
-                contextBuilder()
-                    .add("input", arg)
+                b
+                    .add("input", input)
                     .add("expected output", expected)
                     .build(),
                 r -> "Returned value was incorrect."
             );
         }
+    }
+
+    private void assertFunctionality(Function<String[], String> oracle, silly<String[], Object> fn) {
+        assertFunctionality(oracle, fn, contextBuilder());
+    }
+
+    private final String[] closureArgs = {" ", "a", "testtest 12234 baum", ""};
+
+    private void assertFunctionality(BiFunction<String, String[], String> oracle, silly<String, silly<String[], Object>> fn) {
+        for (String arg : closureArgs)
+            assertFunctionality(x -> oracle.apply(arg, x), fn.apply(arg), contextBuilder().add("closure argument", arg));
     }
 
     @Nested
@@ -51,11 +68,15 @@ public class H8_4 {
 
     @Nested
     class _2 {
-        // TODO: more test cases
-        private final List<Pair<String[], String>> input = List.of(
-            new Pair<>(new String[]{"Light", "Amplification", "by", "Stimulated", "Emission", "of", "Radiation"}, "LASER"),
-            new Pair<>(new String[]{}, "")
-        );
+        private final Function<String[], String> oracle = (String[] words) -> {
+            StringBuilder sb = new StringBuilder();
+            for (String word : words) {
+                if (word.isEmpty()) continue;
+                char c = word.charAt(0);
+                if (c >= 'A' && c <= 'Z') sb.append(c);
+            }
+            return sb.toString();
+        };
 
         @Test
         void testClass() {
@@ -63,13 +84,7 @@ public class H8_4 {
             assertCorrectInterfaces(classLink, strVarFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String[].class);
             var constructor = Links.constructorLink(classLink);
-            assertFunctionality(input,x -> {
-                try {
-                    return applyLink.invoke(constructor.invoke(), (Object) x);
-                } catch (Throwable e) {
-                    return fail(e, emptyContext(), r -> "Something was thrown");
-                }
-            });
+            assertFunctionality(oracle, x -> applyLink.invoke(constructor.invoke(), (Object) x));
         }
 
         @Test
@@ -85,12 +100,12 @@ public class H8_4 {
                 fail(emptyContext(), r -> "Returned object was not of type " + strVarFnLink.name());
 
             var lMth = actualFnClass.getMethod("apply", String[].class);
-            assertFunctionality(input, x -> invokeWrapped(lambda, lMth, (Object) x));
+            assertFunctionality(oracle, x -> lMth.invoke(lambda, (Object) x));
         }
 
         @Test
         void testMethod() {
-            assertFunctionality(input, Methods::acronym);
+            assertFunctionality(oracle, Methods::acronym);
         }
 
         @Test
@@ -100,19 +115,13 @@ public class H8_4 {
 
         @Test
         void requirements() {
-            var mth = Links.mthFromLambdaFactory("acronym");
-            var lambda = Links.getReturnedLambda(mth);
-            assertTrue(TestUtils.lambdaIsLong(lambda), emptyContext(), r -> "Lambda was not long.");
+            assertLambdaIsLong("acronym");
         }
     }
 
     @Nested
     class _3 {
-        // TODO: more test cases
-        private final List<Pair<String[], String>> input = List.of(
-            new Pair<>(new String[]{"Light", "Amplification", "by", "Stimulated", "Emission", "of", "Radiation"}, "Light Amplification by Stimulated Emission of Radiation"),
-            new Pair<>(new String[]{}, "")
-        );
+        private final Function<String[], String> oracle = x -> String.join(" ", x);
 
         @Test
         void testClass() {
@@ -120,18 +129,12 @@ public class H8_4 {
             assertCorrectInterfaces(classLink, strVarFnLink);
             var applyLink = Links.methodLink(classLink, "apply", String.class, String[].class);
             var constructor = Links.constructorLink(classLink);
-            assertFunctionality(input,x -> {
-                try {
-                    return applyLink.invoke(constructor.invoke(), (Object) x);
-                } catch (Throwable e) {
-                    throw new RuntimeException(e);
-                }
-            });
+            assertFunctionality(oracle, x -> applyLink.invoke(constructor.invoke(), (Object) x));
         }
 
         @Test
         void testMethod() {
-            assertFunctionality(input, Methods::joinWithSpaces);
+            assertFunctionality(oracle, Methods::joinWithSpaces);
         }
 
         @Test
@@ -142,31 +145,7 @@ public class H8_4 {
 
     @Nested
     class _4 {
-        // TODO: more test cases
-        private final List<Triple<String, String[], String>> input = List.of(
-            new Triple<>(" ", new String[]{"Light", "Amplification", "by", "Stimulated", "Emission", "of", "Radiation"}, "Light Amplification by Stimulated Emission of Radiation"),
-            new Triple<>("lorem ipsum", new String[]{}, "")
-        );
-
-        private void constructClosureAndAssert(Function<String, Function<String[], Object>> fn) {
-            for (var tuple: input) {
-                var arg = tuple.component1();
-                var closure = fn.apply(arg);
-                var callArg = tuple.component2();
-                var expected = tuple.component3();
-                var actual = closure.apply(callArg);
-                assertEquals(
-                    expected,
-                    actual,
-                    contextBuilder()
-                        .add("closure argument", arg)
-                        .add("input", callArg)
-                        .add("expected output", expected)
-                        .build(),
-                    r -> "Returned value was incorrect."
-                );
-            }
-        }
+        private final BiFunction<String, String[], String> oracle = String::join;
 
         @Test
         void testAnon() {
@@ -178,7 +157,7 @@ public class H8_4 {
             var strArrTypeRef = anon.getFactory().Class().get(String[].class).getReference();
             var anonMth = anon.getAnonymousClass().getMethod("apply", strArrTypeRef).getReference().getActualMethod();
             anonMth.setAccessible(true);
-            constructClosureAndAssert(a ->x -> invokeWrapped(AnonymousClassFactory.join(a), anonMth, (Object) x));
+            assertFunctionality(oracle, a -> x -> anonMth.invoke(AnonymousClassFactory.join(a), (Object) x));
         }
 
         @Test
@@ -189,20 +168,12 @@ public class H8_4 {
             assertEquals(actualFnClass, mth.getReturnType(), emptyContext(), r -> "Return type is incorrect.");
 
             var lMth = actualFnClass.getMethod("apply", String[].class);
-            constructClosureAndAssert(a -> {
-                Object lambda = LambdaFactory.join(a);
-                // check should never fail but doesn't hurt
-                if (!actualFnClass.isInstance(lambda))
-                    fail(emptyContext(), r -> "Returned object was not of type " + strVarFnLink.name());
-                return x -> invokeWrapped(lambda, lMth, (Object) x);
-            });
+            assertFunctionality(oracle, a -> x -> lMth.invoke(LambdaFactory.join(a), (Object) x));
         }
 
         @Test
         void requirements() {
-            var mth = Links.mthFromLambdaFactory("join", String.class);
-            var lambda = Links.getReturnedLambda(mth);
-            assertTrue(TestUtils.lambdaIsLong(lambda), emptyContext(), r -> "Lambda was not long.");
+            assertLambdaIsLong("join", String.class);
         }
     }
 }

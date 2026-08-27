@@ -74,9 +74,12 @@ public class H8_6 {
 
         @Test
         void test() {
-            // TODO: more test cases
             final String[][] testCases = {
-                {"Light Amplification by Stimulated Emission of Radiation", "# LASER: Light Amplification by Stimulated Emission of Radiation"}
+                {"Light Amplification by Stimulated Emission of Radiation", "# LASER: Light Amplification by Stimulated Emission of Radiation"},
+                {"abc", "# : abc"},
+                {"a b c", "# : a b c"},
+                {"a Bc cc", "# B: a Bc cc"},
+                {"", "# : "},
             };
 
             for (String[] tuple : testCases) {
@@ -130,12 +133,26 @@ public class H8_6 {
             return result;
         }
 
-        // TODO: more test cases
         private final String[][][] testcases = {
             {
                 {"Light", "Amplification", "by", "Stimulated", "Emission", "of", "Radiation"},
                 {"Charles H. Townes", "Charles Townes", "Arthur L. Schawlow"},
                 {"The laser was invented around 1960 by Charles H. Townes and Arthur L. Schawlow.", "The laser was the first device to produce coherent electromagnetic waves."},
+            },
+            {
+                {},
+                {},
+                {},
+            },
+            {
+                {"a", "b", "c"},
+                {"me"},
+                {"lorem", "ipsum", "dolor", "sit", "amet"},
+            },
+            {
+                {"a", "B", "c"},
+                {"me"},
+                {"lorem", "ipsum", "dolor", "sit", "amet"},
             },
         };
 
@@ -169,7 +186,7 @@ public class H8_6 {
             result.append("*");
             result.append("\n\n");
             // sections
-            for (var section: sections) {
+            for (var section : sections) {
                 result.append("## Section\n");
                 result.append(section);
                 result.append("\n\n");
