@@ -1,6 +1,5 @@
 package h08;
 
-import h08.implementations.AnonymousClassFactory;
 import h08.implementations.LambdaFactory;
 import h08.implementations.MethodReferences;
 import h08.implementations.Methods;
@@ -15,8 +14,6 @@ import org.mockito.Answers;
 import org.mockito.Mockito;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 import org.tudalgo.algoutils.tutor.general.match.Matcher;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
@@ -28,9 +25,8 @@ import static org.mockito.Mockito.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_6 {
-    private static final Logger log = LoggerFactory.getLogger(H8_6.class);
-
     @Nested
     class _1 {
         private final TypeLink acronymLink = Links.classLink("h08.implementations.classes.Acronym");
@@ -42,7 +38,7 @@ public class H8_6 {
                 final var acrMock = mockConstruction(acronymLink.reflection());
                 final var mthMock = mockStatic(Methods.class, Answers.CALLS_REAL_METHODS);
                 final var lambdaMock = mockStatic(LambdaFactory.class, Answers.CALLS_REAL_METHODS);
-                final var refMock = mockStatic(MethodReferences.class, Answers.CALLS_REAL_METHODS);
+                final var refMock = mockStatic(MethodReferences.class, Answers.CALLS_REAL_METHODS)
             ) {
                 List<InvocationOnMock> invocations = new ArrayList<>();
                 Answer<?> recordInvocation = factoryInvocation -> {
@@ -95,17 +91,17 @@ public class H8_6 {
     class _2 {
         private final TypeLink italicLink = Links.classLink("h08.implementations.classes.Italic");
 
-        private Object getVarField(Node node, String name) {
+        private Object getVarOps(Node node) {
             return Links
                 .classLink("h08.nodesSimple.VariadicNode")
-                .getField(Matcher.of(x -> x.name().equals(name)))
+                .getField(Matcher.of(x -> x.name().equals("operands")))
                 .get(node);
         }
 
-        private Object getUnField(Node node, String name) {
+        private Object getUnFn(Node node) {
             return Links
                 .classLink("h08.nodesSimple.UnaryNode")
-                .getField(Matcher.of(x -> x.name().equals(name)))
+                .getField(Matcher.of(x -> x.name().equals("function")))
                 .get(node);
         }
 
@@ -226,7 +222,7 @@ public class H8_6 {
                 var italNodes = nodes.stream()
                     .filter(UnaryNode.class::isInstance)
                     .map(UnaryNode.class::cast)
-                    .filter(n -> mocks.contains(getUnField(n, "function")))
+                    .filter(n -> mocks.contains(getUnFn(n)))
                     .toList();
                 assertEquals(1, italNodes.size(), emptyContext(), r -> "Returned tree contains not exactly one node referencing " + italicLink.name() + " objects.");
                 var italNode = italNodes.getFirst();
@@ -235,7 +231,7 @@ public class H8_6 {
                 var authorNodes = gatherNodes(italNode).stream()
                     .filter(VariadicNode.class::isInstance)
                     .map(VariadicNode.class::cast)
-                    .filter(n -> getVarField(n, "operands") == authors)
+                    .filter(n -> getVarOps(n) == authors)
                     .toList();
                 assertEquals(1, authorNodes.size(), emptyContext(), r -> italicLink.name() + " subtree does not reference authors exactly once.");
                 // assume that these checks are enough, the final test checks the entire string

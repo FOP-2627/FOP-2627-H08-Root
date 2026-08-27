@@ -10,6 +10,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_1 {
     private final TypeLink stringSuppLink = Links.classLink("h08.interfaces.MyStringSupplier");
 
@@ -53,7 +54,7 @@ public class H8_1 {
         }
 
         @Test
-        void requirements() throws Throwable {
+        void requirements() {
             var mth = Links.mthFromLambdaFactory("heading");
             var lambda = Links.getReturnedLambda(mth);
             assertTrue(TestUtils.lambdaIsShort(lambda), emptyContext(), r -> "Lambda was not short.");

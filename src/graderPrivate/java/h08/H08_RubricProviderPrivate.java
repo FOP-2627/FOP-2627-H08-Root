@@ -7,8 +7,8 @@ import org.sourcegrade.jagr.api.rubric.RubricProvider;
 
 import static org.tudalgo.algoutils.tutor.general.jagr.RubricUtils.criterion;
 
+@SuppressWarnings({"unused"})
 public class H08_RubricProviderPrivate implements RubricProvider {
-
     private static final Criterion H1_1 = Criterion.builder()
         .shortDescription("H1.1 | Functional Interface: Virtuelle Teilchen werden real")
         .addChildCriteria(

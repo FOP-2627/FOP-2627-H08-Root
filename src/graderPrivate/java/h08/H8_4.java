@@ -20,6 +20,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.context
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_4 {
     private final TypeLink strVarFnLink = Links.classLink("h08.interfaces.MyStringVariadicFunction");
 

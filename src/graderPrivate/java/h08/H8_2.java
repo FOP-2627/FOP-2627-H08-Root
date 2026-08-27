@@ -9,7 +9,6 @@ import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static h08.TestUtils.assertRef;
 import static h08.TestUtils.invokeWrapped;
@@ -17,6 +16,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_2 {
     private final TypeLink strFnLink = Links.classLink("h08.interfaces.MyStringFunction");
 

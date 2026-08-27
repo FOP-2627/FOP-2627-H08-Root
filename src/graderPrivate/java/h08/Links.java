@@ -23,6 +23,11 @@ public class Links {
     // classes used in tests, i.e., that shouldn't be part of the student implementation
     private static final Set<String> TEST_CLASSES = Set.of(
         "h08.H8_1",
+        "h08.H8_2",
+        "h08.H8_3",
+        "h08.H8_4",
+        "h08.H8_5",
+        "h08.H8_6",
         "h08.H08_RubricProviderPrivate",
         "h08.Links",
         "h08.TestUtils"

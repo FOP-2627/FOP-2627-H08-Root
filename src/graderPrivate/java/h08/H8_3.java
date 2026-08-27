@@ -10,7 +10,6 @@ import org.tudalgo.algoutils.tutor.general.reflections.TypeLink;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import static h08.TestUtils.assertRef;
 import static h08.TestUtils.invokeWrapped;
@@ -19,6 +18,7 @@ import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.emptyCo
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions3.assertCorrectInterfaces;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_3 {
     private final TypeLink strBiFnLink = Links.classLink("h08.interfaces.MyStringBiFunction");
 

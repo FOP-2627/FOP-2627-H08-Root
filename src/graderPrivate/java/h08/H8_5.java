@@ -22,6 +22,7 @@ import static org.mockito.Mockito.*;
 import static org.tudalgo.algoutils.tutor.general.assertions.Assertions2.*;
 
 @TestForSubmission
+@SuppressWarnings("NewClassNamingConvention")
 public class H8_5 {
     private final TypeLink strFnLink = Links.classLink("h08.interfaces.MyStringFunction");
 
