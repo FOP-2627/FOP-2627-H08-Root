@@ -1,9 +1,9 @@
 package h08;
 
-import h08.nodesSimple.BinaryNode;
-import h08.nodesSimple.Node;
-import h08.nodesSimple.UnaryNode;
-import h08.nodesSimple.VariadicNode;
+import h08.nodes.BinaryNode;
+import h08.nodes.Node;
+import h08.nodes.UnaryNode;
+import h08.nodes.VariadicNode;
 import kotlin.Triple;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

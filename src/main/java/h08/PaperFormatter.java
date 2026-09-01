@@ -5,9 +5,9 @@ import h08.implementations.MethodReferences;
 import h08.implementations.classes.Acronym;
 import h08.implementations.classes.Italic;
 import h08.implementations.classes.JoinWithSpaces;
-import h08.nodesSimple.Node;
-import h08.nodesSimple.UnaryNode;
-import h08.nodesSimple.VariadicNode;
+import h08.nodes.Node;
+import h08.nodes.UnaryNode;
+import h08.nodes.VariadicNode;
 import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 

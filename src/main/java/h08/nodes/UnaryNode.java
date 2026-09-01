@@ -1,6 +1,7 @@
-package h08.nodesSimple;
+package h08.nodes;
 
 import h08.interfaces.MyStringFunction;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
@@ -15,6 +16,7 @@ public class UnaryNode implements Node {
      * @param function the function to be applied to the one operand
      * @param operand  the single operand
      */
+    @DoNotTouch
     public UnaryNode(MyStringFunction function, Node operand) {
         this.function = function;
         this.operand = operand;

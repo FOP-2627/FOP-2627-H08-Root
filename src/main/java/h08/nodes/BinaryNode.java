@@ -1,6 +1,7 @@
-package h08.nodesSimple;
+package h08.nodes;
 
 import h08.interfaces.MyStringBiFunction;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
@@ -17,6 +18,7 @@ public class BinaryNode implements Node {
      * @param lhs      the left-hand-side/first operand
      * @param rhs      the right-hand-side/second operand
      */
+    @DoNotTouch
     public BinaryNode(MyStringBiFunction function, Node lhs, Node rhs) {
         this.function = function;
         this.lhs = lhs;

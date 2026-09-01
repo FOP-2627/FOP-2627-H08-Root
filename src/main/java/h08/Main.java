@@ -3,7 +3,7 @@ package h08;
 import h08.interfaces.*;
 import h08.implementations.*;
 import h08.implementations.classes.*;
-import h08.nodesSimple.*;
+import h08.nodes.*;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 import org.tudalgo.algoutils.student.test.StudentTestUtils;
 

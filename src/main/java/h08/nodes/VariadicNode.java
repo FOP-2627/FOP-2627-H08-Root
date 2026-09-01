@@ -1,6 +1,7 @@
-package h08.nodesSimple;
+package h08.nodes;
 
 import h08.interfaces.MyStringVariadicFunction;
+import org.tudalgo.algoutils.student.annotation.DoNotTouch;
 import org.tudalgo.algoutils.student.annotation.StudentImplementationRequired;
 
 /**
@@ -16,6 +17,7 @@ public class VariadicNode implements Node {
      * @param function the function to be applied to the operands
      * @param operands the operands to apply the function to
      */
+    @DoNotTouch
     public VariadicNode(MyStringVariadicFunction function, Node... operands) {
         this.function = function;
         this.operands = operands;
