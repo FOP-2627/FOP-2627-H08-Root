@@ -16,7 +16,6 @@ public class UnaryNode implements Node {
      * @param function the function to be applied to the one operand
      * @param operand  the single operand
      */
-    @DoNotTouch
     public UnaryNode(MyStringFunction function, Node operand) {
         this.function = function;
         this.operand = operand;

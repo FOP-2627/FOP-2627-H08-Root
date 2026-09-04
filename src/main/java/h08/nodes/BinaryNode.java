@@ -18,7 +18,6 @@ public class BinaryNode implements Node {
      * @param lhs      the left-hand-side/first operand
      * @param rhs      the right-hand-side/second operand
      */
-    @DoNotTouch
     public BinaryNode(MyStringBiFunction function, Node lhs, Node rhs) {
         this.function = function;
         this.lhs = lhs;
