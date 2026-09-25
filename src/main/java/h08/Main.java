@@ -27,7 +27,7 @@ public class Main {
     /**
      * Test student's implementation
      */
-    @StudentImplementationRequired("H8.8")
+    @StudentImplementationRequired("H8.7")
     public static void sanityChecks() {
         // test implementations of heading transformation
         MyStringFunction headingMethods = Methods::heading;
