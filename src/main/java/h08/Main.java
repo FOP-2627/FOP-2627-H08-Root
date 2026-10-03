@@ -29,6 +29,23 @@ public class Main {
      */
     @StudentImplementationRequired("H8.7")
     public static void sanityChecks() {
+        // example paper result
+        final String EXAMPLE_PAPER_STRING = """
+            # LASER: Light Amplification by Stimulated Emission of Radiation
+
+            *Charles H. Townes, Arthur L. Schawlow*
+
+            ## Section
+            The laser was invented around 1960 by Charles H. Townes and Arthur L. Schawlow.
+
+            ## Section
+            The laser was the first device to produce coherent electromagnetic waves.""";
+
+        System.out.println("-----------------------------------");
+        System.out.println("EXAMPLE_PAPER_STRING: ");
+        System.out.println("-----------------------------------");
+        System.out.println(EXAMPLE_PAPER_STRING);
+
         // test implementations of heading transformation
         MyStringFunction headingMethods = Methods::heading;
         MyStringFunction headingClass = new Heading();
@@ -61,8 +78,14 @@ public class Main {
         };
         Node paperNode = PaperFormatter.formatPaper(title, authors, sections);
 
-        System.out.println("Result of the formatter: ");
-        System.out.println(paperNode.evaluate());
+        String myFormatterResult = paperNode.evaluate();
+
+        System.out.println("-----------------------------------");
+        System.out.println("Result of my formatter: ");
+        System.out.println("-----------------------------------");
+        System.out.println(myFormatterResult);
+
+        testEquals(EXAMPLE_PAPER_STRING, myFormatterResult);
     }
 
 }
