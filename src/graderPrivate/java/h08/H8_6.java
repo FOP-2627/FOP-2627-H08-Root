@@ -96,14 +96,14 @@ public class H8_6 {
 
         private Object getVarOps(Node node) {
             return Links
-                .classLink("h08.nodesSimple.VariadicNode")
+                .classLink("h08.nodes.VariadicNode")
                 .getField(Matcher.of(x -> x.name().equals("operands")))
                 .get(node);
         }
 
         private Object getUnFn(Node node) {
             return Links
-                .classLink("h08.nodesSimple.UnaryNode")
+                .classLink("h08.nodes.UnaryNode")
                 .getField(Matcher.of(x -> x.name().equals("function")))
                 .get(node);
         }

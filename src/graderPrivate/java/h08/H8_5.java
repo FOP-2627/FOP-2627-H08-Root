@@ -187,7 +187,7 @@ public class H8_5 {
 
         private Object getField(Node node, String name) {
             return Links
-                .classLink("h08.nodesSimple.UnaryNode")
+                .classLink("h08.nodes.UnaryNode")
                 .getField(Matcher.of(x -> x.name().equals(name)))
                 .get(node);
         }
