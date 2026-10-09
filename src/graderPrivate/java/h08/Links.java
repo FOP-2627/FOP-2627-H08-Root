@@ -4,6 +4,7 @@ import h08.implementations.AnonymousClassFactory;
 import h08.implementations.LambdaFactory;
 import h08.implementations.MethodReferences;
 import kotlin.Pair;
+import org.opentest4j.AssertionFailedError;
 import org.tudalgo.algoutils.tutor.general.match.MatchingUtils;
 import org.tudalgo.algoutils.tutor.general.reflections.*;
 import spoon.reflect.code.*;
@@ -52,7 +53,7 @@ public class Links {
             .map(Pair::getFirst)
             .findFirst()
             .map(BasicTypeLink::of)
-            .orElseThrow(() -> new AssertionError("Could not find matching class for " + className));
+            .orElseThrow(() -> new AssertionFailedError("Could not find matching class for " + className));
     }
 
     public static ConstructorLink constructorLink(TypeLink typeLink, Class<?>... paramTypes) {
@@ -63,7 +64,7 @@ public class Links {
                 .filter(method -> Arrays.equals(method.getParameterTypes(), paramTypes))
                 .findAny())
             .map(BasicConstructorLink::of)
-            .orElseThrow(() -> new AssertionError("Couldn't find correct constructor in class " + typeLink.name()));
+            .orElseThrow(() -> new AssertionFailedError("Couldn't find correct constructor in class " + typeLink.name()));
     }
 
     public static MethodLink methodLink(TypeLink typeLink, String name, Class<?> returnType, Class<?>... paramTypes) {
@@ -76,7 +77,7 @@ public class Links {
                 .filter(method -> Arrays.equals(method.getParameterTypes(), paramTypes))
                 .findAny())
             .map(BasicMethodLink::of)
-            .orElseThrow(() -> new AssertionError("Could not find method " + name + " in " + typeLink.name()));
+            .orElseThrow(() -> new AssertionFailedError("Could not find method " + name + " in " + typeLink.name()));
     }
 
     private static Method mthFrom(Class<?> clazz, String name, Class<?>... paramTypes) {
@@ -85,7 +86,7 @@ public class Links {
                 mth.getName().equals(name)
                     && Arrays.equals(mth.getParameterTypes(), paramTypes)
             ).findFirst()
-            .orElseThrow(() -> new AssertionError("Unable to find method " + name + " in " + clazz.getName()));
+            .orElseThrow(() -> new AssertionFailedError("Unable to find method " + name + " in " + clazz.getName()));
     }
 
     public static Method mthFromAnonFactory(String name, Class<?>... paramTypes) {
@@ -121,7 +122,7 @@ public class Links {
             .map(c -> ((CtReturn<?>) c).getReturnedExpression())
             .filter(CtLambda.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new AssertionError("No return statement returning a lambda expression found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionFailedError("No return statement returning a lambda expression found in " + mth.getName()));
     }
 
     public static CtNewClass<?> getRetClass(Method mth) {
@@ -129,7 +130,7 @@ public class Links {
             .stream()
             .filter(CtNewClass.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new AssertionError("No return statement returning an anonymous class found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionFailedError("No return statement returning an anonymous class found in " + mth.getName()));
     }
 
     public static CtExecutableReferenceExpression<?, ?> getRetRef(Method mth) {
@@ -137,6 +138,6 @@ public class Links {
             .stream()
             .filter(CtExecutableReferenceExpression.class::isInstance)
             .findFirst()
-            .orElseThrow(() -> new AssertionError("No return statement returning a method reference found in " + mth.getName()));
+            .orElseThrow(() -> new AssertionFailedError("No return statement returning a method reference found in " + mth.getName()));
     }
 }
