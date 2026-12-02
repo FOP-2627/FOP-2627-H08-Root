@@ -72,7 +72,7 @@ public final class AnonymousClassFactory {
      * @param delimiter the string used between elements
      * @return function that joins the input strings with {@code delimiter}
      */
-    @StudentImplementationRequired("H8.4.3")
+    @StudentImplementationRequired("H8.4.4")
     public static MyStringVariadicFunction join(String delimiter) {
         return new MyStringVariadicFunction() {
             @Override
