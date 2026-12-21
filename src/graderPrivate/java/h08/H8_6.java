@@ -43,7 +43,7 @@ public class H8_6 {
                 List<InvocationOnMock> invocations = new ArrayList<>();
                 final Answer<?> answer = invocation -> {
                     invocations.add(invocation);
-                    return invocation.callRealMethod();
+                    return "67"; // we don't care about the value
                 };
                 var mock = mock(Links.classLink("h08.interfaces.MyStringVariadicFunction").reflection(), withSettings().defaultAnswer(answer));
                 mthMock.when(() -> Methods.acronym(Mockito.any())).thenAnswer(answer);
