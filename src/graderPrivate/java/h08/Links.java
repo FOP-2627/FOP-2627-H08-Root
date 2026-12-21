@@ -101,27 +101,37 @@ public class Links {
         return mthFrom(MethodReferences.class, name, paramTypes);
     }
 
+    // resolves variable references
     private static List<? extends CtExpression<?>> getReturnedExpressions(Method mth) {
-        return BasicMethodLink.of(mth)
+        final var stmts = BasicMethodLink.of(mth)
             .getCtElement()
             .getBody()
-            .getStatements()
+            .getStatements();
+        return stmts
             .stream()
             .filter(CtReturn.class::isInstance)
             .map(c -> ((CtReturn<?>) c).getReturnedExpression())
+            .map(e -> e instanceof CtVariableRead<?> r ? stmts
+                .stream()
+                .map(stmt -> {
+                    if (stmt instanceof CtLocalVariable<?> v && v.getReference().equals(r.getVariable()))
+                        return v.getAssignment();
+                    else if (stmt instanceof CtAssignment<?, ?> a && a.getAssigned() instanceof CtVariableWrite<?> w && w.getVariable().equals(r.getVariable()))
+                        return a.getAssignment();
+                    return null;
+                })
+                .filter(Objects::nonNull)
+                .reduce((_$, $) -> $) // $
+                .orElseThrow(() -> new AssertionFailedError("failed to find last assignment to variable referenced by return expression"))
+                : e)
             .toList();
     }
 
     public static CtLambda<?> getReturnedLambda(Method mth) {
-        return (CtLambda<?>) BasicMethodLink.of(mth)
-            .getCtElement()
-            .getBody()
-            .getStatements()
+        return (CtLambda<?>) getReturnedExpressions(mth)
             .stream()
-            .filter(CtReturn.class::isInstance)
-            .map(c -> ((CtReturn<?>) c).getReturnedExpression())
             .filter(CtLambda.class::isInstance)
-            .findFirst()
+            .reduce((_$, $) -> $) // $
             .orElseThrow(() -> new AssertionFailedError("No return statement returning a lambda expression found in " + mth.getName()));
     }
 
@@ -129,7 +139,7 @@ public class Links {
         return (CtNewClass<?>) getReturnedExpressions(mth)
             .stream()
             .filter(CtNewClass.class::isInstance)
-            .findFirst()
+            .reduce((_$, $) -> $) // $
             .orElseThrow(() -> new AssertionFailedError("No return statement returning an anonymous class found in " + mth.getName()));
     }
 
@@ -137,7 +147,7 @@ public class Links {
         return (CtExecutableReferenceExpression<?, ?>) getReturnedExpressions(mth)
             .stream()
             .filter(CtExecutableReferenceExpression.class::isInstance)
-            .findFirst()
+            .reduce((_$, $) -> $) // $
             .orElseThrow(() -> new AssertionFailedError("No return statement returning a method reference found in " + mth.getName()));
     }
 }
