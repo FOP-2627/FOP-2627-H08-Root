@@ -41,16 +41,14 @@ public class H8_6 {
                 final var refMock = mockStatic(MethodReferences.class, Answers.CALLS_REAL_METHODS)
             ) {
                 List<InvocationOnMock> invocations = new ArrayList<>();
-                Answer<?> recordInvocation = factoryInvocation -> {
-                    var ret = factoryInvocation.callRealMethod();
-                    return mock(ret, withSettings().defaultAnswer(lambdaInvocation -> {
-                        invocations.add(lambdaInvocation);
-                        return lambdaInvocation.callRealMethod();
-                    }));
+                final Answer<?> answer = invocation -> {
+                    invocations.add(invocation);
+                    return "67"; // we don't care about the value
                 };
-                mthMock.when(() -> Methods.acronym(Mockito.any())).thenAnswer(recordInvocation);
-                lambdaMock.when(LambdaFactory::acronym).thenAnswer(recordInvocation);
-                refMock.when(MethodReferences::acronym).thenAnswer(recordInvocation);
+                var mock = mock(Links.classLink("h08.interfaces.MyStringVariadicFunction").reflection(), withSettings().defaultAnswer(answer));
+                mthMock.when(() -> Methods.acronym(Mockito.any())).thenAnswer(answer);
+                lambdaMock.when(LambdaFactory::acronym).thenReturn(mock);
+                refMock.when(MethodReferences::acronym).thenReturn(mock);
                 var node = mock(Node.class);
                 when(node.evaluate()).thenReturn("test");
 
@@ -61,7 +59,7 @@ public class H8_6 {
 
                 // then
                 invocations.addAll(acrMock.constructed().stream().map(Mockito::mockingDetails).flatMap(details -> details.getInvocations().stream()).toList());
-                assertEquals(1, invocations.size(), emptyContext(), r -> "An acronym was constructed more than once");
+                assertEquals(1, invocations.size(), emptyContext(), r -> "An acronym was constructed not exactly once");
                 var invocation = invocations.getFirst();
                 assertArrayEquals(
                     Arrays.stream(input).map(Node::evaluate).toArray(String[]::new),
